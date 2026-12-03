@@ -30,6 +30,7 @@
         </figure>
       </div>
     </section>
+
     <section id="cartelera" class="seccion contenedor">
       <p class="eyebrow">Selección oficial</p>
       <h2>Cartelera</h2>
@@ -77,6 +78,7 @@
         </article>
       </div>
     </section>
+
     <section id="radio" class="seccion seccion-oscura">
       <div class="contenedor">
         <p class="eyebrow">Escucha el festival</p>
@@ -87,14 +89,33 @@
         </div>
       </div>
     </section>
+
     <section id="trailer" class="seccion contenedor">
       <p class="eyebrow">En pantalla</p>
       <h2>Tráiler del festival</h2>
       <p>Una breve presentación audiovisual de Lumen.</p>
       <div class="panel" id="panelVideo">
-        <p>E3 · Añadir vídeo en dos formatos, póster, subtítulos y controles JS.</p>
+        <video id="miVideo" class="video-responsive" poster="imgs/festival.jpg" preload="metadata" controls>
+          <source src="videos/trailer.mp4" type="video/mp4">
+          <source src="videos/trailer.webm" type="video/webm">
+          <track src="videos/es.vtt" kind="subtitles" srclang="es" label="Español" default>
+          Tu navegador no soporta la etiqueta de vídeo HTML5.
+        </video>
+        <button id="btnPlay">Reproducir</button>
+        <button id="btnPause">Pausar</button>
+        <button id="btnReset">Reiniciar</button>
+        <label for="volumen">Volumen</label>
+        <input id="volumen" type="range" min="0" max="1" step="0.1" value="1">
+        <label for="velocidad">Velocidad</label>
+        <select id="velocidad">
+          <option value="0.75">0,75×</option>
+          <option value="1" selected>Normal</option>
+          <option value="1.5">1,5×</option>
+          <option value="2">2×</option>
+        </select>
       </div>
     </section>
+
     <section id="experiencia" class="seccion seccion-oscura">
       <div class="contenedor">
         <p class="eyebrow">Una experiencia diferente</p>
@@ -104,6 +125,7 @@
         </div>
       </div>
     </section>
+
   </main>
   <footer id="creditos" class="pie">
     <div class="contenedor">
@@ -113,7 +135,8 @@
         <ul>
           <li><strong>Portada:</strong> "Zinemaldia in Kursaal", de Joxemai.
             <a href="https://commons.wikimedia.org/wiki/File:62_zinemaldia_kursaal.JPG">Fuente original</a>.
-            Licencia: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC-BY-SA-4.0</a>. Modificaciones: Adapatada al formato de tarjeta
+            Licencia: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC-BY-SA-4.0</a>. Modificaciones:
+            Adapatada al formato de tarjeta
           </li>
           <li><strong>Your Name:</strong> "Your Name logo.png", de ™ Makoto Shinkai / CoMix Wave Films Inc. / KADOKAWA
             <a href="https://commons.wikimedia.org/wiki/File:Your_name_movie_logo.svg">Fuente original</a>. Licencia: <a

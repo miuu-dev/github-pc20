@@ -191,7 +191,7 @@ img {
     border: 1px solid #b8a98f55;
     border-radius: 8px;
     padding: 25px;
-    margin-top: 25px
+    margin-top: 25px;
 }
 
 .pie {
@@ -216,6 +216,13 @@ input:focus-visible,
 select:focus-visible {
     outline: 3px solid var(--oro);
     outline-offset: 3px
+}
+
+.video-responsive {
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
 }
 
 @media(max-width:750px) {
