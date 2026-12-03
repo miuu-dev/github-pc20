@@ -219,10 +219,24 @@ select:focus-visible {
 }
 
 .video-responsive {
+    display: block;
     width: 100%;
     max-width: 800px;
     aspect-ratio: 16 / 9;
+    margin: 0 auto; /* Centra el vídeo horizontalmente */
     object-fit: contain;
+}
+
+.controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 14px 18px;
 }
 
 @media(max-width:750px) {

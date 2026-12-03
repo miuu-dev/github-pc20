@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reproductor de videos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/reproductor.js" defer></script>
+</head>
+
+<body>
+    <h1>Reproductor de videos</h1>
+    <video id="miVideo" class="video-responsive" poster="imgs/festival.jpg" preload="metadata">
+        <source src="videos/video1.mp4" type="video/mp4">
+        <source src="videos/video1.webm" type="video/webm">
+        Tu navegador no soporta la etiqueta de vídeo HTML5.
+    </video>
+
+    <div class="controls">
+        <button id="btnPlay">Play</button>
+        <button id="btnPause">Pause</button>
+        <button id="btnReset">Reset</button>
+        <button id="btnMute">Mute</button>
+
+        <label for="volumen">Volumen</label>
+        <input id="volumen" type="range" min="0" max="1" step="0.1" value="1">
+
+        <button id="btnDownload">Download</button>
+    </div>
+
+    <div class="controls size-next">
+                <div class="size">
+            Tamaño del video:
+            <button id="bigSize">Big Size</button>
+            <button id="smallSize">Small Size</button>
+        </div>
+
+        <div class="next">
+            Cambiar video: 
+            <button id="btnPrevious">Previous</button>
+            <button id="btnNext">Next</button>
+        </div>
+    </div>
+</body>
+
+</html>
