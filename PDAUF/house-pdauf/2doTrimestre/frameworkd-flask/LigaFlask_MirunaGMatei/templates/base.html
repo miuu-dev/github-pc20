@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Liga de Fútbol{% endblock %}</title>
+    
+    <!-- CSS personalizado opcional -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Barra de navegación principal -->
+    <nav>
+        <div>
+            <a href="{{ url_for('index') }}">⚽ Liga Flask</a>
+            <div id="navbarNav">
+                <ul>
+                    <li>
+                        <a href="{{ url_for('index') }}">Clasificación</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor principal de la aplicación -->
+    <div>
+        
+        <!-- Bloque de mensajes de aviso (Flash Messages) -->
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% if mensajes %}
+                {% for categoria, mensaje in mensajes %}
+                    <div role="alert">
+                        {{ mensaje }}
+                        <button type="button" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Bloque reutilizable que rellenarán las plantillas hijas -->
+        {% block content %}{% endblock %}
+
+    </div>
+</body>
+</html>

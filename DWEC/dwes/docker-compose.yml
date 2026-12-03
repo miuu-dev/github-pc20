@@ -1,0 +1,35 @@
+name: dwes-local
+
+services:
+  web:
+    image: php:8.2-apache
+    ports:
+      - "41063:80"
+      - "44162:22"
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - db
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: root
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:10.11
+    ports:
+      - "41064:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:

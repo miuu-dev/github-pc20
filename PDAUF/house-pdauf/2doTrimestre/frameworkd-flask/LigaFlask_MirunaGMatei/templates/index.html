@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Editar Equipo</h2>
+
+<!-- Selector para elegir equipo -->
+<div>
+    <select id="selector" onchange="if (this.value) location.href = '{{ url_for('editar', id=0) }}'.replace('0', this.value);">
+        <option value="">-- Elige un equipo para editar --</option>
+        {% for e in equipos %}
+            <option value="{{ e.id }}" {% if equipo and equipo.id == e.id %}selected{% endif %}>
+                {{ e.nombre }}
+            </option>
+        {% endfor %}
+    </select>
+</div>
+
+<!-- Formulario cargado con los datos del equipo seleccionado para ser editado -->
+{% if equipo %}
+<form method="POST" action="{{ url_for('editar', id=equipo.id) }}">
+    <div>
+        <label for="nombre">Nombre del equipo:</label>
+        <input type="text" id="nombre" name="nombre" value="{{ equipo.nombre }}" required>
+    </div>
+    <div>
+        <label for="puntos">Puntos:</label>
+        <input type="number" id="puntos" name="puntos" value="{{ equipo.puntos }}" required>
+    </div>
+    <div>
+        <label for="goles_a_favor">Goles a favor:</label>
+        <input type="number" id="goles_a_favor" name="goles_a_favor" value="{{ equipo.golesFavor }}" required>
+    </div>
+    <div>
+        <label for="goles_en_contra">Goles en contra:</label>
+        <input type="number" id="goles_en_contra" name="goles_en_contra" value="{{ equipo.golesContra }}" required>
+    </div>
+    <button type="submit">Guardar cambios</button>
+</form>
+{% else %}
+    <p>Elige un equipo en el desplegable o pulsa el botón de editar.</p>
+{% endif %}
+
+<hr style="margin: 30px 0; border: 0; border-top: 1px solid #ccc;">
+
+<h2>Clasificación</h2>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Equipo</th>
+            <th>Puntos</th>
+            <th>Goles a favor</th>
+            <th>Goles en contra</th>
+            <th>Diferencia</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in equipos %}
+            {% set df = e.golesFavor - e.golesContra %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ e.nombre }}</td>
+                <td>{{ e.puntos }}</td>
+                <td>{{ e.golesFavor }}</td>
+                <td>{{ e.golesContra }}</td>
+                <td>{{ df }}</td>
+                <td>
+                    <a href="{{ url_for('editar', id=e.id) }}">Editar</a>
+                    <a href="{{ url_for('eliminar', id=e.id) }}" onclick="return confirm('¿Seguro que quieres eliminar este equipo?');">Eliminar</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">No hay equipos disponibles.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
