@@ -7,7 +7,9 @@ services:
     volumes:
       - .:/var/www/html/
     command: >
-      bash -c "docker-php-ext-install pdo pdo_mysql && apache2-foreground"
+      bash -c "docker-php-ext-install pdo pdo_mysql &&
+      sed -i 's/Options FollowSymLinks/Options Indexes FollowSymLinks/g' /etc/apache2/apache2.conf &&
+      apache2-foreground"
 
   db:
     image: mysql:8.0

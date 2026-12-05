@@ -1,385 +1,236 @@
 <?php
-require_once 'conexion.php';
 
-$peliculas = [];
-$editando = null; # si editamos una película, aquí guardaremos sus datos
-$carpetaImgs = __DIR__ . '/imagenes';
-$errores = [];
+// ==========================================
+// 1. CARGAR ARCHIVOS NECESARIOS
+// ==========================================
 
-if (!is_dir($carpetaImgs)) {
-    mkdir($carpetaImgs, 0775, true);
-}
+require_once 'config/Database.php';
+require_once 'models/Pelicula.php';
 
-$extensionesPermitidas = [
-    'jpg'  => 'image/jpeg',
-    'jpeg' => 'image/jpeg',
-    'png'  => 'image/png',
-    'webp' => 'image/webp',
-    'gif'  => 'image/gif',
-];
 
-/**
- * Busca el siguiente número disponible y devuelve "posterXX" (ej: poster14).
- * Revisa tanto la tabla peliculas como los archivos existentes en $carpetaImgs.
- */
-function generarNombrePosterXX(PDO $pdo, string $carpetaImgs): string
-{
-    $maxNumero = 0;
+// ==========================================
+// 2. CONECTAR CON LA BASE DE DATOS
+// ==========================================
 
-    // 1. Revisar nombres en la tabla peliculas
-    $stmt = $pdo->query("SELECT imagen FROM peliculas");
-    foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $img) {
-        if (is_string($img) && preg_match('/^poster(\d+)/i', basename($img), $coincidencia)) {
-            $num = (int) $coincidencia[1];
-            if ($num > $maxNumero) {
-                $maxNumero = $num;
+// Obtener la instancia Singleton
+$db = Database::getInstance();
+
+// Obtener la conexión PDO
+$conexion = $db->getConexion();
+
+// Crear el objeto Pelicula
+$pelicula = new Pelicula($conexion);
+
+
+// Variables iniciales
+$editando = false;
+$mensaje = '';
+
+
+// ==========================================
+// 3. AÑADIR O ACTUALIZAR PELÍCULAS
+// ==========================================
+
+if (isset($_POST['guardar'])) {
+
+    $nombre = trim($_POST['nombre'] ?? '');
+
+    if ($nombre === '') {
+        $mensaje = 'El título de la película es obligatorio.';
+    } else {
+
+        $id = !empty($_POST['id']) ? (int) $_POST['id'] : null;
+
+        // Si estamos editando, recuperamos la película actual
+        $peliculaActual = $id ? $pelicula->getById($id) : false;
+
+        if ($id && !$peliculaActual) {
+            $mensaje = 'La película que intentas editar no existe.';
+        } else {
+
+            // Conservar el nombre base anterior al editar (si no se sube archivo nuevo)
+            $imagenBaseActual = $peliculaActual ? trim((string) ($peliculaActual['imagen'] ?? '')) : '';
+            $imagenBase = $imagenBaseActual;
+            $seSubioNuevaImagen = false;
+            $rutaNuevaGuardada = null;
+
+            // Comprobar si se ha subido una imagen
+            if (
+                isset($_FILES['fichero']) &&
+                $_FILES['fichero']['error'] !== UPLOAD_ERR_NO_FILE
+            ) {
+
+                if ($_FILES['fichero']['error'] !== UPLOAD_ERR_OK) {
+                    $mensaje = 'Error al subir la imagen.';
+                } else {
+
+                    // Comprobar el tipo real de archivo
+                    $finfo = new finfo(FILEINFO_MIME_TYPE);
+                    $tipo = $finfo->file($_FILES['fichero']['tmp_name']);
+
+                    $extensiones = [
+                        'image/jpeg' => 'jpg',
+                        'image/png'  => 'png',
+                        'image/webp' => 'webp',
+                    ];
+
+                    if (!isset($extensiones[$tipo])) {
+                        $mensaje = 'Formato de imagen no permitido.';
+                    } else {
+
+                        $directorio = __DIR__ . '/imgs/';
+
+                        // Crear la carpeta si no existe
+                        if (!is_dir($directorio) && !mkdir($directorio, 0775, true)) {
+                            $mensaje = 'No se pudo crear la carpeta imgs/.';
+                        } else {
+
+                            // Limpiar nombre original y evitar colisiones en disco
+                            $nombreOriginal = pathinfo($_FILES['fichero']['name'], PATHINFO_FILENAME);
+                            $nombreLimpio = preg_replace('/[^a-zA-Z0-9_-]/', '_', $nombreOriginal);
+                            $nombreLimpio = trim((string) $nombreLimpio, '_');
+
+                            if ($nombreLimpio === '') {
+                                $nombreLimpio = 'imagen';
+                            }
+
+                            $ext = $extensiones[$tipo];
+                            $baseCandidata = $nombreLimpio;
+                            $nuevoNombreConExt = $baseCandidata . '.' . $ext;
+                            $rutaDestino = $directorio . $nuevoNombreConExt;
+
+                            // Si ya existe un archivo con ese nombre en imgs/, añade sufijo _1, _2...
+                            $contador = 1;
+                            while (file_exists($rutaDestino)) {
+                                $baseCandidata = $nombreLimpio . '_' . $contador;
+                                $nuevoNombreConExt = $baseCandidata . '.' . $ext;
+                                $rutaDestino = $directorio . $nuevoNombreConExt;
+                                $contador++;
+                            }
+
+                            if (move_uploaded_file($_FILES['fichero']['tmp_name'], $rutaDestino)) {
+                                $imagenBase = $baseCandidata; // Sin extensión para la BD
+                                $seSubioNuevaImagen = true;
+                                $rutaNuevaGuardada = $rutaDestino;
+                            } else {
+                                $mensaje = 'No se pudo guardar la imagen.';
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Guardar los cambios si no hay errores
+            if ($mensaje === '') {
+
+                if ($id) {
+
+                    // Actualizar película guardando solo el nombre sin extensión
+                    $actualizado = $pelicula->update($id, $nombre, $imagenBase);
+
+                    if ($actualizado) {
+                        // Eliminar archivos anteriores si se sustituyó por una imagen nueva
+                        if (
+                            $seSubioNuevaImagen &&
+                            $imagenBaseActual !== '' &&
+                            $imagenBaseActual !== $imagenBase
+                        ) {
+                            $patronAnterior = __DIR__ . '/imgs/' . basename($imagenBaseActual) . '.*';
+                            foreach (glob($patronAnterior) as $archivoAnterior) {
+                                if (is_file($archivoAnterior)) {
+                                    unlink($archivoAnterior);
+                                }
+                            }
+                        }
+
+                        header('Location: index.php');
+                        exit;
+                    } else {
+                        if ($rutaNuevaGuardada !== null && is_file($rutaNuevaGuardada)) {
+                            unlink($rutaNuevaGuardada);
+                        }
+                        $mensaje = 'No se pudo actualizar la película.';
+                    }
+
+                } else {
+
+                    // Añadir película guardando solo el nombre sin extensión
+                    $creado = $pelicula->create($nombre, $imagenBase);
+
+                    if ($creado) {
+                        header('Location: index.php');
+                        exit;
+                    } else {
+                        if ($rutaNuevaGuardada !== null && is_file($rutaNuevaGuardada)) {
+                            unlink($rutaNuevaGuardada);
+                        }
+                        $mensaje = 'No se pudo guardar la película.';
+                    }
+                }
             }
         }
     }
+}
 
-    // 2. Revisar archivos en la carpeta imagenes/
-    $archivos = scandir($carpetaImgs) ?: [];
-    foreach ($archivos as $archivo) {
-        if ($archivo === '.' || $archivo === '..') {
-            continue;
-        }
-        if (preg_match('/^poster(\d+)/i', pathinfo($archivo, PATHINFO_FILENAME), $coincidencia)) {
-            $num = (int) $coincidencia[1];
-            if ($num > $maxNumero) {
-                $maxNumero = $num;
+
+// ==========================================
+// 4. ELIMINAR PELÍCULAS
+// ==========================================
+
+if (isset($_GET['eliminar'])) {
+
+    $id = (int) $_GET['eliminar'];
+
+    $peliculaActual = $pelicula->getById($id);
+
+    if ($peliculaActual) {
+
+        $eliminado = $pelicula->delete($id);
+
+        if ($eliminado && !empty($peliculaActual['imagen'])) {
+            $baseBorrar = basename((string) $peliculaActual['imagen']);
+            $patronBorrar = __DIR__ . '/imgs/' . $baseBorrar . '.*';
+
+            foreach (glob($patronBorrar) as $archivoImagen) {
+                if (is_file($archivoImagen)) {
+                    unlink($archivoImagen);
+                }
             }
         }
-    }
-
-    $siguiente = $maxNumero + 1;
-    $parteNumerica = $siguiente < 100
-        ? str_pad((string) $siguiente, 2, '0', STR_PAD_LEFT)
-        : (string) $siguiente;
-
-    return 'poster' . $parteNumerica;
-}
-
-/**
- * Procesa un archivo subido en $_FILES['fichero'] y lo guarda como "posterXX.<ext>".
- * Devuelve el nombre "posterXX" (o "posterXX.<ext>" si la extensión no es .jpeg).
- */
-function subirPoster(
-    array $archivo,
-    string $carpetaDestino,
-    array $extensionesPermitidas,
-    array &$errores,
-    PDO $pdo
-): ?string {
-    if ($archivo['error'] === UPLOAD_ERR_NO_FILE) {
-        return null;
-    }
-
-    if ($archivo['error'] !== UPLOAD_ERR_OK) {
-        $errores[] = 'Error al subir el archivo de imagen (código ' . $archivo['error'] . ').';
-        return null;
-    }
-
-    $ext = strtolower(pathinfo($archivo['name'], PATHINFO_EXTENSION));
-    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-    $mimeReal = $finfo ? finfo_file($finfo, $archivo['tmp_name']) : false;
-    if ($finfo) {
-        finfo_close($finfo);
-    }
-
-    if (!isset($extensionesPermitidas[$ext]) || $mimeReal !== $extensionesPermitidas[$ext]) {
-        $errores[] = 'Formato de imagen no permitido. Usa JPG, JPEG, PNG, WEBP o GIF.';
-        return null;
-    }
-
-    $basePoster = generarNombrePosterXX($pdo, $carpetaDestino);
-    $nombreArchivoDisco = $basePoster . '.' . $ext;
-    $rutaDestino = rtrim($carpetaDestino, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . $nombreArchivoDisco;
-
-    if (!move_uploaded_file($archivo['tmp_name'], $rutaDestino)) {
-        $errores[] = 'No se pudo mover la imagen a la carpeta de destino.';
-        return null;
-    }
-
-    // Si es jpg/jpeg, guardamos "posterXX" en BD (igual que poster04, poster13...);
-    // si es png/webp/gif, guardamos "posterXX.ext" para no perder la extensión.
-    return in_array($ext, ['jpg', 'jpeg'], true) ? $basePoster : $nombreArchivoDisco;
-}
-
-/**
- * Elimina un archivo de imagen dentro de $carpetaImgs de forma segura.
- */
-function eliminarArchivoPoster(?string $nombreImagen, string $carpetaImgs): void
-{
-    if (!$nombreImagen) {
-        return;
-    }
-
-    $base = basename($nombreImagen);
-    $candidatos = [
-        $base,
-        $base . '.jpeg',
-        $base . '.jpg',
-        $base . '.png',
-        $base . '.webp',
-        $base . '.gif',
-    ];
-
-    foreach ($candidatos as $archivo) {
-        $ruta = rtrim($carpetaImgs, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . $archivo;
-        if (is_file($ruta)) {
-            @unlink($ruta);
-        }
-    }
-}
-
-/**
- * Resuelve la ruta pública relativa (imagenes/...) para mostrar en <img>.
- */
-function resolverRutaImagen(?string $nombreImagen, string $carpetaImgs): string
-{
-    if (!$nombreImagen) {
-        return '';
-    }
-
-    $base = basename($nombreImagen);
-
-    if (is_file($carpetaImgs . DIRECTORY_SEPARATOR . $base)) {
-        return 'imagenes/' . rawurlencode($base);
-    }
-
-    foreach (['.jpeg', '.jpg', '.png', '.webp', '.gif'] as $ext) {
-        if (is_file($carpetaImgs . DIRECTORY_SEPARATOR . $base . $ext)) {
-            return 'imagenes/' . rawurlencode($base . $ext);
-        }
-    }
-
-    $tieneExtension = (bool) preg_match('/\.(jpe?g|png|webp|gif)$/i', $base);
-    return 'imagenes/' . rawurlencode($tieneExtension ? $base : $base . '.jpeg');
-}
-
-// ELIMINAR película
-if (isset($_GET['eliminar']) && is_numeric($_GET['eliminar'])) {
-    $idEliminar = (int) $_GET['eliminar'];
-
-    $stmt = $pdo->prepare("SELECT imagen FROM peliculas WHERE id = :id");
-    $stmt->execute([':id' => $idEliminar]);
-    $fila = $stmt->fetch();
-
-    if ($fila) {
-        $stmtDelete = $pdo->prepare("DELETE FROM peliculas WHERE id = :id");
-        $stmtDelete->execute([':id' => $idEliminar]);
-        eliminarArchivoPoster($fila['imagen'] ?? null, $carpetaImgs);
     }
 
     header('Location: index.php');
     exit;
 }
 
-// CARGAR película para EDITAR
-if (isset($_GET['editar']) && is_numeric($_GET['editar'])) {
-    $idEditar = (int) $_GET['editar'];
-    $stmt = $pdo->prepare("SELECT id, nombre, imagen FROM peliculas WHERE id = :id");
-    $stmt->execute([':id' => $idEditar]);
-    $editando = $stmt->fetch() ?: null;
-}
 
-// INSERTAR o ACTUALIZAR película
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['guardar'])) {
-    $nombre = trim($_POST['nombre'] ?? '');
-    $id = !empty($_POST['id']) ? (int) $_POST['id'] : null;
-    $imagenActual = !empty($_POST['imagen_actual']) ? $_POST['imagen_actual'] : null;
-    $imagenNombre = $imagenActual;
+// ==========================================
+// 5. EDITAR PELÍCULAS
+// ==========================================
 
-    if ($nombre === '') {
-        $errores[] = 'El título de la película es obligatorio.';
-    }
+if (isset($_GET['editar'])) {
 
-    $hayFichero = isset($_FILES['fichero']) && $_FILES['fichero']['error'] !== UPLOAD_ERR_NO_FILE;
+    $id = (int) $_GET['editar'];
 
-    if ($hayFichero) {
-        $nuevaImagen = subirPoster($_FILES['fichero'], $carpetaImgs, $extensionesPermitidas, $errores, $pdo);
-        if ($nuevaImagen !== null) {
-            $imagenNombre = $nuevaImagen;
-        }
-    } elseif (!$id) {
-        $errores[] = 'Debes seleccionar una imagen para el póster.';
-    }
+    // Recuperar película por ID
+    $editando = $pelicula->getById($id);
 
-    if (empty($errores)) {
-        if ($id) {
-            $stmt = $pdo->prepare("UPDATE peliculas SET nombre = :nombre, imagen = :imagen WHERE id = :id");
-            $stmt->execute([
-                ':nombre' => $nombre,
-                ':imagen' => $imagenNombre,
-                ':id'     => $id,
-            ]);
-
-            if ($hayFichero && $imagenActual && $imagenActual !== $imagenNombre) {
-                eliminarArchivoPoster($imagenActual, $carpetaImgs);
-            }
-        } else {
-            $stmt = $pdo->prepare("INSERT INTO peliculas (nombre, imagen) VALUES (:nombre, :imagen)");
-            $stmt->execute([
-                ':nombre' => $nombre,
-                ':imagen' => $imagenNombre,
-            ]);
-        }
-
+    if (!$editando) {
         header('Location: index.php');
         exit;
     }
-
-    if ($id) {
-        $editando = [
-            'id'     => $id,
-            'nombre' => $nombre,
-            'imagen' => $imagenActual,
-        ];
-    }
 }
 
-$stmt = $pdo->query("SELECT id, nombre, imagen FROM peliculas ORDER BY id DESC");
-$peliculas = $stmt->fetchAll();
-?>
+
+// ==========================================
+// 6. OBTENER TODAS LAS PELÍCULAS
+// ==========================================
+
+$peliculas = $pelicula->getAll();
 
 
-<!DOCTYPE html>
-<html lang="en">
+// ==========================================
+// 7. CARGAR LA VISTA
+// ==========================================
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión de Películas</title>
-    <!-- css de bootstrap -->
-    <link rel="stylesheet" href="static/css/bootstrap.min.css">
-</head>
-
-<body class="bg-light">
-    <!-- barra de navegación superior -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="index.php">Navbar</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuCine">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="menuCine">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="index.php">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Features</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Pricing</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#" aria-disabled>Disabled</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <!-- zona de trabajo principal  -->
-    <div class="container">
-        <div class="row g-4">
-
-            <!-- columna izquierda: 4 columnas -->
-            <div class="col-md-4">
-                <div class="card shadow-sm">
-                    <div class="card-body">
-                        <h2 class="h4 mb-3">
-                            <?= $editando ? 'Editar película' : 'Añadir película' ?>
-                        </h2>
-
-                        <form action="index.php" method="POST" enctype="multipart/form-data">
-                            <?php if ($editando): ?>
-                                <input type="hidden" name="id" value="<?= htmlspecialchars($editando['id']) ?>">
-                                <input type="hidden" name="imagen_actual" value="<?= htmlspecialchars($editando['imagen']) ?>">
-                            <?php endif; ?>
-
-                            <div class="mb-3">
-                                <label for="nombre" class="form-label">Título Película</label>
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    id="nombre"
-                                    name="nombre"
-                                    value="<?= $editando ? htmlspecialchars($editando['nombre']) : '' ?>"
-                                    required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="fichero" class="form-label">Imagen Película</label>
-                                <input
-                                    type="file"
-                                    class="form-control"
-                                    id="fichero"
-                                    name="fichero"
-                                    accept="image/*">
-                            </div>
-
-                            <div class="d-flex gap-2">
-                                <button type="submit" name="guardar" class="btn btn-primary">
-                                    <?= $editando ? 'Actualizar' : 'Añadir' ?>
-                                </button>
-                                <?php if ($editando): ?>
-                                    <a href="index.php" class="btn btn-secondary">Cancelar</a>
-                                <?php endif; ?>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-            <!-- columna derecha: 8 columnas -->
-            <div class="col-md-8">
-                <div class="card shadow-sm">
-                    <div class="card-body">
-                        <h2 class="h4 mb-3">Listado de películas</h2>
-                    </div>
-
-                    <div class="table-responsive">
-                        <table class="table table-striped table-hover align-middle text-center">
-                            <thead class="table-light">
-                                <tr>
-                                    <td>#</td>
-                                    <td>Título</td>
-                                    <td>Imagen</td>
-                                    <td>Acción</td>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                <?php if(empty($peliculas)): ?>
-                                    <tr>
-                                        <td colspan="4" class="text-muted py-4">No hay películas registradas todavía</td>
-                                    </tr>
-                                <?php else: ?>
-                                    <?php foreach ($peliculas as $peli): ?>
-                                        <tr>
-                                            <td><?= htmlspecialchars($peli['id']) ?></td>
-                                            <td><?= htmlspecialchars($peli['nombre']) ?></td>
-                                            <td>
-                                                <img src="imagenes/<?= $peli['imagen'] ?>.jpeg" alt="<?= htmlspecialchars($peli['nombre']) ?>" style="width: 100px; height: auto;" class="img-thumbnail">
-                                            </td>
-                                            <td>    
-                                                <a href="index.php?editar=<?= urlencode($peli['id']) ?> " class="btn btn-primary" >✏️</a>
-                                                <a href="index.php?eliminar=<?= urlencode($peli['id']) ?> " class="btn btn-danger" onclick="return confirm('¿Seguro que quiere borrar esta película?')">🗑️</a>
-                                            </td>
-                                        </tr>
-                                    <?php endforeach; ?>
-                                <?php endif; ?>
-                            </tbody>
-                        </table>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    <script src="static/js/bootstrap.min.js"></script>
-</body>
-
-</html>
+require_once 'views/peliculas.php';
