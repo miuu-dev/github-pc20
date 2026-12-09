@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscaminas con objetos</title>
+    <link rel="icon" href="../../img/miuuLogo.png">
+    <style>
+        @font-face {
+            font-family: 'CenturyGothic';
+            src: url('../../fonts/CenturyGothic.otf');
+        }
+
+        * {
+            font-family: 'CenturyGothic', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        // c -> columnas ; f -> filas ; m -> minas
+        function Mapa(f, c, m) {
+            this.tablero = []
+            this.filas = f
+            this.columnas = c
+
+            if (m > f * c / 4) {
+                this.minas = Math.floor(f * c / 4) // Evita decimales
+            } else {
+                this.minas = m
+            }
+
+            this.rellenarTablero = () => {
+                for (let i = 0; i < this.filas; i++) {
+                    this.tablero[i] = []
+                    for (let j = 0; j < this.columnas; j++) {
+                        this.tablero[i][j] = ""
+                    }
+                }
+
+                for (let i = 0; i < this.minas; i++) {
+                    let a, b
+                    do {
+                        a = Math.floor(Math.random() * this.filas)
+                        b = Math.floor(Math.random() * this.columnas)
+                    } while (this.tablero[a][b] == "💣")
+
+                    this.tablero[a][b] = "💣"
+                }
+
+                this.numeros()
+            }
+
+            this.dibujarTablero = () => {
+                document.write('<table border="1px" style="text-align: center; border-collapse: collapse;">')
+
+                for (let i = 0; i < this.filas; i++) {
+                    document.write("<tr>")
+                    for (let j = 0; j < this.columnas; j++) {
+                        // Si es 0 muestra espacio vacío; si no, muestra el número o la bomba
+                        let contenido = this.tablero[i][j] === 0 ? "&nbsp;" : this.tablero[i][j]
+                        document.write(`<td style="width: 28px; height: 28px;">${contenido}</td>`)
+                    }
+                    document.write("</tr>")
+                }
+
+                document.write("</table>")
+            }
+
+            this.numeros = () => {
+                for (let i = 0; i < this.filas; i++) {
+                    for (let j = 0; j < this.columnas; j++) {
+                        if (this.tablero[i][j] != "💣") {
+                            let contador = 0
+
+                            // Recorremos las 8 celdas adyacentes comprobando los límites del tablero
+                            for (let x = i - 1; x <= i + 1; x++) {
+                                for (let y = j - 1; y <= j + 1; y++) {
+                                    if (x >= 0 && x < this.filas && y >= 0 && y < this.columnas) {
+                                        if (this.tablero[x][y] == "💣") {
+                                            contador++
+                                        }
+                                    }
+                                }
+                            }
+
+                            this.tablero[i][j] = contador
+                        }
+                    }
+                }
+            }
+        }
+
+        let mapa1 = new Mapa(13, 15, 40) // 13 columnas - 15 filas - 40 bombas
+        mapa1.rellenarTablero()
+        mapa1.dibujarTablero()
+    </script>
+</body>
+
+</html>
