@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baraja de cartas</title>
+    <!-- Icono de la pestaña del navegador -->
+    <link rel="icon" href="../../img/miuuLogo.png">
+    <style>
+        /* Importación de una fuente personalizada desde una ruta local */
+        @font-face {
+            font-family: 'CenturyGothic';
+            src: url('../../fonts/CenturyGothic.otf');
+        }
+
+        /* Selector universal (*): aplica la fuente a todos los elementos de la página */
+        * {
+            font-family: 'CenturyGothic', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        /**
+         * Función constructora para instanciar objetos de tipo Carta.
+         * @param {number} p - Número del palo (1: Oros, 2: Espadas, 3: Bastos, 4: Copas).
+         * @param {number} v - Valor numérico de la carta (del 1 al 10).
+         */
+        function Carta(p, v) {
+            
+            /**
+             * Asigna o modifica el palo y el valor de la carta si los parámetros son válidos.
+             * Si algún dato está fuera de rango, ignora el cambio para evitar valores erróneos.
+             */
+            this.darValor = (p, v) => {
+                // Validamos que el palo esté entre 1 y 4
+                // 1 = Oros, 2 = Espadas, 3 = Bastos, 4 = Copas
+                if (p > 0 && p < 5) {
+                    this.palo = p;
+                }
+                
+                // Validamos que el valor esté entre 1 y 10
+                // 1 = As, 8 = Sota, 9 = Caballo, 10 = Rey
+                if (v > 0 && v < 11) {
+                    this.valor = v;
+                }
+            };
+
+            /**
+             * Devuelve una representación en texto legible de la carta (ej. "As de Oros").
+             * @returns {string} Nombre completo de la carta.
+             */
+            this.toString = () => {
+                // Se deja el índice 0 vacío para que los índices coincidan directamente con los valores (1 al 4 y 1 al 10)
+                let palos = ["", "Oros", "Espadas", "Bastos", "Copas"];
+                let numeros = ["", "As", "2", "3", "4", "5", "6", "7", "Sota", "Caballo", "Rey"];
+
+                // Concatenamos el nombre del número y el palo correspondiente
+                return numeros[this.valor] + " de " + palos[this.palo];
+            };
+
+            // Inicializamos los atributos de la carta al momento de crearla usando la validación
+            this.darValor(p, v);
+        }
+
+        /**
+         * Función constructora que representa una baraja española completa de 40 cartas.
+         */
+        function Baraja() {
+            // Array que almacenará las instancias de los objetos Carta
+            this.cartas = [];
+
+            /**
+             * Genera las 40 cartas combinando los 4 palos con los 10 valores posibles.
+             */
+            this.crearBaraja = () => {
+                // Bucle exterior: recorre los palos del 1 al 4
+                for (let i = 1; i < 5; i++) {
+                    // Bucle interior: recorre los valores del 1 al 10 para cada palo
+                    for (let j = 1; j < 11; j++) {
+                        // Crea una nueva carta y la añade al final del array
+                        this.cartas.push(new Carta(i, j));
+                    }
+                }
+            };
+
+            // Llamada automática para que la baraja se rellene nada más instanciarse
+            this.crearBaraja();
+            
+            /**
+             * Devuelve un texto único con todas las cartas de la baraja separadas por saltos de línea.
+             * @returns {string} Listado completo de cartas.
+             */
+            this.toString = () => {
+                let resultado = "";
+                for (let c of this.cartas) {
+                    resultado += c.toString() + "\n";
+                }
+                return resultado;
+            };   
+            
+            /**
+             * Imprime directamente por consola cada carta de la baraja, una por línea.
+             * No retorna ningún valor (void).
+             */
+            this.toString2 = () => {
+                for (let c of this.cartas) {
+                    console.log(c.toString());
+                }
+            };   
+        }
+
+        // --- ZONA DE PRUEBAS ---
+
+        // Instanciamos una nueva baraja (se crean las 40 cartas automáticamente)
+        let baraja1 = new Baraja();
+
+        // Opción 1: Recibe el string completo y lo imprime en un solo bloque
+        console.log(baraja1.toString());
+
+        // Opción 2: Llama directamente al método que hace los console.log internos (sin envolverlo en otro console.log)
+        baraja1.toString2();
+        
+    </script>
+</body>
+
+</html>
