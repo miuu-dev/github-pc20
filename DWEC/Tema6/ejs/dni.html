@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcular el DNI</title>
+    <link rel="icon" href="../../img/miuuLogo.png">
+    <style>
+        @font-face {
+            font-family: 'CenturyGothic';
+            src: url('../../fonts/CenturyGothic.otf');
+        }
+
+        * {
+            font-family: 'CenturyGothic', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        let letras = "TRWAGMYFPDXBNJZSQVHLCKE"
+        let expr = /^\d{8}$/
+
+        let entrada = prompt("Introduce el número del DNI:")
+        if(expr.test(entrada)) {
+            let num = parseInt(entrada, 10);
+            let resto = num % 23
+            let letra = letras.charAt(resto)
+
+            document.write(`Tu DNI completo es: <strong>${entrada}${letra}</strong>`)
+        } else {
+            alert("Error: debes introducir exactamente 8 números sin letras ni espacios.")
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Equipo - Liga de Fútbol{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="card-header">
+        <h2>Añadir nuevo equipo</h2>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">← Volver</a>
+    </div>
+
+    <form method="post" action="{{ url_for('nuevo') }}" class="form-equipo">
+        
+        <div class="form-group">
+            <label for="nombre">Nombre del equipo</label>
+            <input type="text" name="nombre" id="nombre" placeholder="Ej. Real Betis" required>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="puntos">Puntos iniciales</label>
+                <input type="number" name="puntos" id="puntos" min="0" value="0" required>
+            </div>
+
+            <div class="form-group">
+                <label for="golesFavor">Goles a favor</label>
+                <input type="number" name="golesFavor" id="golesFavor" min="0" value="0" required>
+            </div>
+
+            <div class="form-group">
+                <label for="golesContra">Goles en contra</label>
+                <input type="number" name="golesContra" id="golesContra" min="0" value="0" required>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Guardar equipo</button>
+        </div>
+
+    </form>
+</section>
+{% endblock %}

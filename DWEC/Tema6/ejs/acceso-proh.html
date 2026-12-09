@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso prohibido</title>
+    <link rel="icon" href="../../img/miuuLogo.png">
+    <style>
+        @font-face {
+            font-family: 'CenturyGothic';
+            src: url('../../fonts/CenturyGothic.otf');
+        }
+
+        * {
+            font-family: 'CenturyGothic', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Programa que pide la hora y los minutos. Si ponemos una hora en el tramo de 9 a 14:30, mostrará el texto de bienvenida; si no, mostrará el texto de que la página está cerrada-->
+    <script>
+        let h = parseInt(prompt("Dígitos de la hora:"))
+        let m = parseInt(prompt("Dígitos de los minutos:"))
+
+        let fecha = new Date(2026, 9, 14, h, m)
+
+        let hora = fecha.getHours()
+        let minutos = fecha.getMinutes()
+
+        if ((hora >= 9 && hora < 14) || (hora == 14 && minutos <= 30)) {
+            document.write("<h1>Bienvenido a la página web</h1><br>")
+        } else {
+            document.write("<h1>Página cerrada</h1>")
+        }
+
+    </script>
+</body>
+
+</html>

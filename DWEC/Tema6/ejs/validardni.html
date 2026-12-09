@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validación del DNI</title>
+    <link rel="icon" href="../../img/miuuLogo.png">
+    <style>
+        @font-face {
+            font-family: 'CenturyGothic';
+            src: url('../../fonts/CenturyGothic.otf');
+        }
+
+        * {
+            font-family: 'CenturyGothic', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <!-- Programa que pide un DNI completo (número y letra) y comprueba si es válido -->
+    <script>
+        let entrada = prompt("Introduce un DNI completo (8 números y 1 letra):");
+
+        if (entrada !== null) {
+            // Limpiamos espacios y convertimos a mayúsculas
+            entrada = entrada.trim().toUpperCase();
+
+            // Comprobamos que tenga exactamente 8 dígitos y 1 letra final
+            const expr1 = /^\d{8}[A-Z]$/i;
+
+            if (!expr1.test(entrada)) {
+                alert("Formato incorrecto. Debe tener 8 números y una letra al final.");
+            } else {
+                // Separamos la parte numérica (8 primeros dígitos) de la letra
+                const numero = parseInt(entrada.slice(0, 8), 10);
+                const letraUsuario = entrada.charAt(8);
+
+                const letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+                const letraCorrecta = letras.charAt(numero % 23);
+
+                if (letraUsuario === letraCorrecta) {
+                    document.write(`<strong>El DNI ${entrada} es válido.</strong>`);
+                } else {
+                    document.write(`<strong>El DNI ${entrada} no es válido. La letra correcta sería la ${letraCorrecta}.</strong>`);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ej Date - Próximos 5 años</title>
+    <link rel="icon" href="../../img/miuuLogo.png">
+    <style>
+        @font-face {
+            font-family: 'CenturyGothic';
+            src: url('../../fonts/CenturyGothic.otf');
+        }
+
+        * {
+            font-family: 'CenturyGothic', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <!-- Programa que pide un día, mes y año y muestra qué día de la semana es y qué día será en los próximos 5 años -->
+    <script>
+        const diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+
+        const dia = parseInt(prompt("Escribe el día:"));
+        const mes = parseInt(prompt("Escribe el mes:"));
+        const anio = parseInt(prompt("Escribe el año:"));
+
+        if (isNaN(dia) || isNaN(mes) || isNaN(anio)) {
+            document.write("Por favor, introduce valores numéricos válidos.");
+        } else {
+            // En JavaScript los meses empiezan en 0 (0 = Enero, 11 = Diciembre)
+            const fecha = new Date(anio, mes - 1, dia);
+            const diaActual = diasSemana[fecha.getDay()];
+
+            let html = `<p>El <strong>${dia}/${mes}/${anio}</strong> es <strong>${diaActual}</strong>.</p>`;
+            html += `<p>En los próximos 5 años caerá en:</p><ul>`;
+
+            // Recorremos los 5 años siguientes sumando 'i' al año inicial
+            for (let i = 1; i <= 5; i++) {
+                const anioSiguiente = anio + i;
+                const fechaFutura = new Date(anioSiguiente, mes - 1, dia);
+                const diaFuturo = diasSemana[fechaFutura.getDay()];
+
+                html += `<li>${dia}/${mes}/${anioSiguiente}: <strong>${diaFuturo}</strong></li>`;
+            }
+
+            html += `</ul>`;
+            document.write(html);
+        }
+    </script>
+</body>
+</html>

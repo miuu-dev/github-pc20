@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Partido - Liga de Fútbol{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="card-header">
+        <h2>Introducir resultado de partido</h2>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">← Volver</a>
+    </div>
+
+    <form method="post" action="{{ url_for('partido') }}" class="form-partido">
+        
+        <!-- Equipo Local -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="equipo_local">Equipo Local</label>
+                <select name="equipo_local" id="equipo_local" required>
+                    <option value="">-- Selecciona equipo local --</option>
+                    {% for eq in equipos %}
+                        <option value="{{ eq.id }}">{{ eq.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group form-group-goles">
+                <label for="goles_local">Goles Local</label>
+                <input type="number" name="goles_local" id="goles_local" min="0" value="0" required>
+            </div>
+        </div>
+
+        <!-- Equipo Visitante -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="equipo_visitante">Equipo Visitante</label>
+                <select name="equipo_visitante" id="equipo_visitante" required>
+                    <option value="">-- Selecciona equipo visitante --</option>
+                    {% for eq in equipos %}
+                        <option value="{{ eq.id }}">{{ eq.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group form-group-goles">
+                <label for="goles_visitante">Goles Visitante</label>
+                <input type="number" name="goles_visitante" id="goles_visitante" min="0" value="0" required>
+            </div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="form-actions">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Guardar partido y actualizar clasificación</button>
+        </div>
+
+    </form>
+</section>
+{% endblock %}

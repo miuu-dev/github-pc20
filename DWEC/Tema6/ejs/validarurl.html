@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validación de URLs</title>
+    <link rel="icon" href="../../img/miuuLogo.png">
+    <style>
+        @font-face {
+            font-family: 'CenturyGothic';
+            src: url('../../fonts/CenturyGothic.otf');
+        }
+
+        * {
+            font-family: 'CenturyGothic', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Expresión regular de URL: /^https?:\/\/(www\.)?\w+\.[a-z]{2,4}$/i -->
+    <script>
+        let url = prompt("Introduce una URL")
+        let expr1 = /^https?:\/\/(www\.)?\w+\.[a-z]{2,4}$/i // sí: https://www.youtube.com
+
+        if (expr1.test(url)) {
+            document.write("<strong>La URL introducida es correcta</strong>")
+        } else {
+            document.write("<strong>La URL introducida no es correcta</strong>")
+        }
+    </script>
+</body>
+
+</html>

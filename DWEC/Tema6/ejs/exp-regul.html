@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica de expresiones regulares</title>
+    <link rel="icon" href="../../img/miuuLogo.png">
+    <style>
+        @font-face {
+            font-family: 'CenturyGothic';
+            src: url('../../fonts/CenturyGothic.otf');
+        }
+
+        * {
+            font-family: 'CenturyGothic', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        let texto = " En un lugar de la mancha de cuyo nombre no quiero acordarme ";
+        let texto2 = " El DNI de mi hermano es 05874128T, el de mi madre es 78459641P, y el mío es 03962280M";
+        
+        let expr1 = /\s\w{2}\s/g;
+        let expr2 = /\d{8}-?[a-z]/ig;
+        let coincidencia;
+
+        document.write("<strong>Palabras de 2 letras:</strong> ");
+        while ((coincidencia = expr1.exec(texto)) !== null) {
+            document.write(coincidencia[0].trim() + " ");
+        }
+
+        document.write("<br><strong>DNIs encontrados:</strong> <br>");
+        while ((coincidencia = expr2.exec(texto2)) !== null) {
+            document.write(coincidencia[0] + "<br>");
+        }
+
+        // Método match
+        let array1 = texto.match(expr1)
+        console.log(array1);
+
+        let array2 = texto2.match(expr2)
+        console.log(array2);
+
+        // Método search
+        console.log(texto.search(expr1))
+        console.log(texto2.search(expr2))
+    </script>
+</body>
+</html>

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pedir Fecha</title>
+    <title>Validación de correos electrónicos</title>
     <link rel="icon" href="../../img/miuuLogo.png">
     <style>
         @font-face {
@@ -16,15 +17,18 @@
         }
     </style>
 </head>
+
 <body>
+    <!-- Expresión regular de email: /\w+@\w+\.[a-z]{2,4}$/i -->
     <script>
-        let dia = parseInt(prompt("Escribe el día: "))
-        let mes = parseInt(prompt("Escribe el mes: "))
-        let anio = parseInt(prompt("Escribe el año: "))
-
-        let fecha = new Date(anio, mes, dia)
-
-        document.write(fecha)
+        let email = prompt("Introduce un email")
+        let expr1 = /\w+@\w+\.[a-z]{2,4}$/i
+        if (expr1.test(email)) {
+            document.write("<strong>El email introducido es correcto</strong>")
+        } else {
+            document.write("<strong>El email introducido no es correcto</strong>")
+        }
     </script>
 </body>
+
 </html>
