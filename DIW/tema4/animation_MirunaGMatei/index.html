@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica de Animaciones CSS y Audio JS</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Encabezado animado</h1>
+    </header>
+
+    <main>
+        <section class="galeria">
+            <img src="imgs/1.jpg" alt="1" class="img-1">
+            <img src="imgs/2.jpg" alt="2" class="img-2">
+            <img src="imgs/3.jpg" alt="3" class="img-3">
+            <img src="imgs/4.jpg" alt="4" class="img-4">
+        </section>
+
+        <section class="seccion-interactiva">
+            <p id="texto-animado">¡ANIMACIÓN!</p>
+            <button id="btn-activar">Iniciar animación con sonido</button>
+        </section>
+    </main>
+
+    <!-- 5. Elemento de audio controlado por JS -->
+    <audio id="sonido-alerta" preload="auto">
+        <source src="audio/meep.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

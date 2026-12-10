@@ -1,0 +1,187 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f5f7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Encabezado */
+header h1 {
+    font-size: 2rem;
+    color: #2ecc71;
+    margin-bottom: 40px;
+    animation: color 5s infinite linear;
+}
+
+/* Galería de cuatro imágenes */
+.galeria {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 50px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.galeria img {
+    width: 240px;
+    height: 160px;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.img-1 {
+    animation: aumentar 3s infinite linear;
+}
+
+.img-2 {
+    animation: desaparecer 2s infinite ease-in-out;
+}
+
+.img-3 {
+    animation: girar 2.5s infinite ease-in-out;
+}
+
+.img-4 {
+    animation: contorno 2s infinite ease-in-out;
+}
+
+/* Sección inferior */
+.seccion-interactiva {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+#texto-animado {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #111;
+}
+
+.parpadeo-activo {
+    animation: parpadeo 4s 3 ease-in-out;
+}
+
+/* Botón */
+#btn-activar {
+    background-color: #4a89bc;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#btn-activar:hover {
+    background-color: #3b729e;
+}
+
+/* Animaciones */
+@keyframes color {
+    0% {
+        color: red;
+    }
+    20% {
+        color: orange;
+    }
+    40% {
+        color: darkgoldenrod;
+    }
+    60% {
+        color: green;
+    }
+    80% {
+        color: blue;
+    }
+    100% {
+        color: purple;
+    }
+}
+
+@keyframes aumentar {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.5);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes desaparecer {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes girar {
+    0% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(10);
+    }
+    50% {
+        transform: rotate(-10deg);
+    }
+    75% {
+        transform: rotate(10deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes contorno {
+    0% {
+        border-radius: 50%;
+    }
+    50% {
+        border-radius: 0%;
+    }
+    100% {
+        border-radius: 50%;
+    }
+}
+
+@keyframes parpadeo {
+    0% {
+        opacity: 1;
+        color: lightcoral;
+    }
+    50% {
+        opacity: 0.15;
+        color: lightgreen;
+    }
+    100% {
+        opacity: 1;
+        color: lightcoral;
+    }
+}

@@ -194,6 +194,31 @@ img {
     margin-top: 25px;
 }
 
+/* Estilo extra para que el botón destaque sobre el fondo oscuro */
+#btnAnimacion {
+    background: var(--oro);
+    color: var(--oscuro);
+    font-weight: bold;
+    margin-top: 0;
+}
+
+/* La animación solo se ejecuta al tener la clase .activo */
+#btnAnimacion.activo {
+    animation: brillar 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes brillar {
+    from {
+        transform: scale(0.98);
+        box-shadow: 0 0 5px var(--oro);
+    }
+
+    to {
+        transform: scale(1.06);
+        box-shadow: 0 0 25px var(--oro);
+    }
+}
+
 .pie {
     background: #080f20;
     color: #e9e4dd;
@@ -223,7 +248,8 @@ select:focus-visible {
     width: 100%;
     max-width: 800px;
     aspect-ratio: 16 / 9;
-    margin: 0 auto; /* Centra el vídeo horizontalmente */
+    margin: 0 auto;
+    /* Centra el vídeo horizontalmente */
     object-fit: contain;
 }
 
@@ -251,5 +277,19 @@ select:focus-visible {
 
     .seccion {
         padding: 45px 0
+    }
+}
+
+/* animación */
+@keyframes brillar {
+    from {
+        opacity: 0.6;
+        transform: scale(0.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
     }
 }

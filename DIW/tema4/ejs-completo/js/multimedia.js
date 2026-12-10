@@ -19,3 +19,10 @@ document.getElementById("volumenVideo").addEventListener("input", (event) => {
 document.getElementById("velocidadVideo").addEventListener("input", (event) => {
     video.playbackRate = Number(event.target.value);
 });
+
+// código js para la animación
+const btnAnimacion = document.getElementById('btnAnimacion');
+
+btnAnimacion.addEventListener('click', () => {
+    btnAnimacion.classList.toggle('activo');
+});
