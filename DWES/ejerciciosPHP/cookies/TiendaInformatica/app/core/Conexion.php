@@ -7,9 +7,9 @@ class Conexion {
     // 1. constructor privado: impide "new Conexion()" desde fuera
     private function __construct()
     {
-        $host = "localhost";
+        $host = "db";
         $user = "root";
-        $pwd = "";
+        $pwd = "itssm1uu07_@PHPmyAdmin";
         $dbname  = "tienda_informatica";
         $charset = "utf8mb4";
 
