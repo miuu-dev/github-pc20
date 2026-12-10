@@ -62,13 +62,25 @@
             border-bottom: 1px solid #eee;
             color: #555;
         }
-
     </style>
 </head>
 
 <body>
     <div class="container">
         <h1>Listado de Conductores</h1>
+
+        <form method="GET" action="">
+            <label for="estado">Filtrar por estado:</label>
+            <select name="estado" id="estado" onchange="this.form.submit()">
+                <option value="" <?= $estado === '' ? 'selected' : '' ?>>Todos</option>
+                <?php foreach (Conductor::ESTADOS as $opcion): ?>
+                    <option value="<?= $opcion ?>" <?= $estado === $opcion ? 'selected' : '' ?>>
+                        <?= ucfirst($opcion) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </form>
+
         <table>
             <tr>
                 <th>ID</th>
