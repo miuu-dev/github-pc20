@@ -1,49 +1,47 @@
 -- =====================================================================
--- DWES · Tarea cookies + Singleton + strict_types · Script de base de datos
--- Aplicación: Reservas de material y espacios del centro
+-- Examen práctico DWES · 1ª evaluación · Script de base de datos
+-- Aplicación: Gestión de Incidencias TIC del centro
+-- Este script SE ENTREGA al alumnado al comienzo de la prueba.
 -- =====================================================================
 
 SET NAMES utf8mb4;
-DROP DATABASE IF EXISTS reservas_centro;
-CREATE DATABASE reservas_centro CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE reservas_centro;
+DROP DATABASE IF EXISTS incidencias_tic;
+CREATE DATABASE incidencias_tic CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE incidencias_tic;
 
--- Personas usuarias de la aplicación (profesorado y personal de conserjería)
+-- Personas usuarias de la aplicación (profesorado y personal TIC)
 CREATE TABLE usuarios (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,          -- siempre hash (password_hash)
-    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    id              INT AUTO_INCREMENT PRIMARY KEY,
+    nombre          VARCHAR(100) NOT NULL,
+    email           VARCHAR(100) NOT NULL UNIQUE,
+    password        VARCHAR(255) NOT NULL,          -- siempre hash (password_hash)
+    fecha_registro  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- Reservas de recursos realizadas por cada persona usuaria
-CREATE TABLE reservas (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    recurso VARCHAR(120) NOT NULL,
-    ubicacion VARCHAR(30) NOT NULL,
-    tipo ENUM('Aula','Portátiles','Proyector','Sala de reuniones') NOT NULL DEFAULT 'Aula',
-    estado ENUM('Pendiente','Confirmada','Cancelada') NOT NULL DEFAULT 'Pendiente',
-    fecha_reserva DATE NOT NULL,
-    hora_inicio TIME NOT NULL,
-    hora_fin TIME NOT NULL,
-    observaciones TEXT,
-    usuario_id INT NOT NULL,
-    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_reservas_usuario FOREIGN KEY (usuario_id)
+-- Incidencias registradas por cada persona usuaria
+CREATE TABLE incidencias (
+    id              INT AUTO_INCREMENT PRIMARY KEY,
+    titulo          VARCHAR(150) NOT NULL,
+    aula            VARCHAR(20)  NOT NULL,
+    prioridad       ENUM('Baja','Media','Alta') NOT NULL DEFAULT 'Media',
+    estado          ENUM('Abierta','En curso','Resuelta') NOT NULL DEFAULT 'Abierta',
+    descripcion     TEXT,
+    usuario_id      INT NOT NULL,
+    fecha_creacion  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_incidencias_usuario FOREIGN KEY (usuario_id)
         REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 -- Personas usuarias de prueba
--- gestor@centro.es / gestor12
--- alumno@centro.es / alumno12
+--   admin@centro.es   / admin12
+--   docente@centro.es / docente12
 INSERT INTO usuarios (nombre, email, password) VALUES
-('Gestión de Reservas', 'gestor@centro.es', '$2y$10$CuMyCKSlwpldrk.Mun0Q3.HNLHcNjy6xTavK5qPn1di/8osNaWtfa'),
-('Mario Docente', 'alumno@centro.es', '$2y$10$fmceLbe7lBxUQlqCY3gs/.GMj01ZuH6yVITGLmc/wvrLY8rMi6Ok.');
+('Administración TIC', 'admin@centro.es',   '$2y$10$oviMR.Rfd7/S.M4baV/E0uhf8Tk8wGegbTyNnlUYo4inA0JJ.4wme'),
+('Lucía Docente',      'docente@centro.es', '$2y$10$AzyrtKV5WGSWDKZLfJfHiO8otIyIF9rOQXFfJ/a7NiHfOt1Aopx9G');
 
-INSERT INTO reservas (recurso, ubicacion, tipo, estado, fecha_reserva, hora_inicio, hora_fin, observaciones, usuario_id) VALUES
-('Aula de informática 2', 'A-12', 'Aula', 'Confirmada', '2027-01-12', '09:00:00', '11:00:00', 'Clase de DWES con 25 puestos.', 1),
-('Carro de portátiles', 'B-03', 'Portátiles', 'Pendiente', '2027-01-13', '10:00:00', '12:00:00', 'Necesito 15 portátiles cargados.', 1),
-('Proyector portátil', 'C-01', 'Proyector', 'Confirmada', '2027-01-14', '12:30:00', '13:30:00', 'Incluye cable HDMI.', 1),
-('Sala de reuniones', 'Planta 1', 'Sala de reuniones', 'Cancelada', '2027-01-15', '16:00:00', '17:00:00', 'Reunión de departamento aplazada.', 2),
-('Aula de informática 1', 'A-11', 'Aula', 'Pendiente', '2027-01-18', '08:30:00', '10:30:00', 'Examen práctico de evaluación.', 2);
+INSERT INTO incidencias (titulo, aula, prioridad, estado, descripcion, usuario_id) VALUES
+('Proyector no enciende',        'A-12', 'Alta',  'Abierta',  'El proyector parpadea y se apaga.', 1),
+('Teclado con teclas sueltas',   'B-03', 'Baja',  'En curso', 'Puesto 7.',                         1),
+('Sin conexión a la red Wi-Fi',  'A-12', 'Media', 'Abierta',  'Afecta a todo el aula.',            1),
+('Altavoces con ruido',          'C-01', 'Baja',  'Resuelta', 'Se cambió el cable.',               2),
+('Ordenador del profesorado lento','B-03','Media','Abierta',  'Tarda 10 minutos en arrancar.',     2);
