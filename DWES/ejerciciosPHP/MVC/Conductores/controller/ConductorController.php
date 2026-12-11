@@ -1,4 +1,5 @@
 <?php
+require_once("./config/config.php");
 require_once("./model/Conductor.php");
 
 class ConductorController
@@ -6,7 +7,33 @@ class ConductorController
     // ---- INDEX PRINCIPAL ----
     public function index()
     {
-        $rowset = Conductor::getAll();
+        $estado = '';
+
+        // 1. Si llega $_GET['estado']
+        if (isset($_GET['estado'])) {
+            $estadoGet = $_GET['estado'];
+
+            if ($estadoGet === '') {
+                // El usuario seleccionó "Todos": borramos la cookie
+                setcookie(COOKIE_FILTRO, '', time() - 3600, '/');
+                $estado = '';
+            } elseif (in_array($estadoGet, Conductor::ESTADOS, true)) {
+                // Es 'activo' o 'suspendido': guardamos la cookie por 7 días
+                setcookie(COOKIE_FILTRO, $estadoGet, time() + COOKIE_FILTRO_DURACION, '/');
+                $estado = $estadoGet;
+            }
+        }
+        // 2. Si NO llega por GET, miramos si existe la cookie y es válida
+        elseif (isset($_COOKIE[COOKIE_FILTRO])) {
+            $estadoCookie = $_COOKIE[COOKIE_FILTRO];
+
+            if (in_array($estadoCookie, Conductor::ESTADOS, true)) {
+                $estado = $estadoCookie;
+            }
+        }
+
+        // Obtenemos los conductores filtrados (si $estado es '', trae todos)
+        $rowset = Conductor::getByEstado($estado);
         require("view/index.php");
     }
 

@@ -1,5 +1,6 @@
 <?php
-require_once("Conexion.php");
+require_once __DIR__ . '/../core/Conexion.php';
+
 class Conductor
 {
     // ---- VARIABLES ----
@@ -12,6 +13,7 @@ class Conductor
     public string $creado;
     public string $modificado;
     public static $tabla = "conductores";
+    public const ESTADOS = ['activo', 'suspendido'];
 
     // ---- CONSTRUCTOR ----
     public function __construct(int $id, string $nombre, int $puntos, string $ciudad, int $multas, string $estado, string $creado, string $modificado)
@@ -20,8 +22,8 @@ class Conductor
         $this->nombre = $nombre;
         $this->puntos = $puntos;
         $this->ciudad = $ciudad;
-        $this->estado = $estado;
         $this->multas = $multas;
+        $this->estado = $estado;
         $this->creado = $creado;
         $this->modificado = $modificado;
     }
@@ -39,7 +41,8 @@ class Conductor
     {
         return $this->puntos;
     }
-    public function getCiudad(): string {
+    public function getCiudad(): string
+    {
         return $this->ciudad;
     }
     public function getEstado(): string
@@ -63,6 +66,7 @@ class Conductor
     public function setId(int $miId)
     {
         $this->id = $miId;
+        return $this;
     }
     public function setNombre(string $miNombre)
     {
@@ -74,7 +78,8 @@ class Conductor
         $this->puntos = $misPuntos;
         return $this;
     }
-    public function setCiudad(string $miCiudad) {
+    public function setCiudad(string $miCiudad)
+    {
         $this->ciudad = $miCiudad;
         return $this;
     }
@@ -100,30 +105,34 @@ class Conductor
     }
 
     // ---- FUNCIONES ----
-    //obtener todos los coches de la base de datos
-    public static function getAll()
+
+    // Crear un objeto Conductor a partir de una fila de la base de datos
+    private static function desdeFila(array $c): Conductor
+    {
+        return new Conductor(
+            (int)$c['id'],
+            $c['nombre'],
+            (int)$c['puntos'],
+            $c['ciudad'],
+            (int)$c['multas'],
+            $c['estado'],
+            $c['creado'],
+            $c['modificado']
+        );
+    }
+
+    // Obtener todos los conductores de la base de datos
+    public static function getAll(): array
     {
         $conductores = [];
         $pdo = new Conexion();
         $t = self::$tabla;
         try {
             $db = $pdo->connect();
-            $sql_query = "SELECT * FROM {$t}";
-            $resultado = $db->query($sql_query);
+            $resultado = $db->query("SELECT * FROM {$t}");
 
-            // Usamos FETCH_ASSOC para mapear por nombre de columna
             while ($c = $resultado->fetch(PDO::FETCH_ASSOC)) {
-                $conductor = new Conductor(
-                    $c['id'],
-                    $c['nombre'],
-                    $c['puntos'],
-                    $c['ciudad'],
-                    (int)$c['multas'],
-                    $c['estado'],
-                    $c['creado'],
-                    $c['modificado']
-                );
-                array_push($conductores, $conductor);
+                $conductores[] = self::desdeFila($c);
             }
         } catch (PDOException $e) {
             die("Ha sucedido un error en la base de datos: " . $e->getMessage());
@@ -131,28 +140,43 @@ class Conductor
         return $conductores;
     }
 
-    // conseguir un conductor por su ID
-    public static function getConductor(int $id)
+    // Obtener conductores filtrados por estado ('activo', 'suspendido' o '' para todos)
+    public static function getByEstado(string $estado): array
+    {
+        if ($estado === '') {
+            return self::getAll();
+        }
+
+        $conductores = [];
+        $pdo = new Conexion();
+        $t = self::$tabla;
+        try {
+            $db = $pdo->connect();
+            $stmt = $db->prepare("SELECT * FROM {$t} WHERE estado = :estado");
+            $stmt->execute([':estado' => $estado]);
+
+            while ($c = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $conductores[] = self::desdeFila($c);
+            }
+        } catch (PDOException $e) {
+            die("Ha sucedido un error en la base de datos: " . $e->getMessage());
+        }
+        return $conductores;
+    }
+
+    // Conseguir un conductor por su ID (devuelve null si no existe)
+    public static function getConductor(int $id): ?Conductor
     {
         $conductor = null;
         $pdo = new Conexion();
         $t = self::$tabla;
         try {
             $db = $pdo->connect();
-            $sql_query = "SELECT * FROM {$t} WHERE id = $id";
-            $resultado = $db->query($sql_query);
+            $stmt = $db->prepare("SELECT * FROM {$t} WHERE id = :id");
+            $stmt->execute([':id' => $id]);
 
-            if ($c = $resultado->fetch(PDO::FETCH_ASSOC)) {
-                $conductor = new Conductor(
-                    $c['id'],
-                    $c['nombre'],
-                    $c['puntos'],
-                    $c['ciudad'],
-                    (int)$c['multas'],
-                    $c['estado'],
-                    $c['creado'],
-                    $c['modificado']
-                );
+            if ($c = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $conductor = self::desdeFila($c);
             }
         } catch (PDOException $e) {
             die("Ha sucedido un error en la base de datos: " . $e->getMessage());
@@ -160,65 +184,56 @@ class Conductor
         return $conductor;
     }
 
-    // borrar un conductor por su ID
-    public static function borrarConductor(int $id)
+    // Borrar un conductor por su ID (devuelve true si se borró)
+    public static function borrarConductor(int $id): bool
     {
         $pdo = new Conexion();
         $t = self::$tabla;
         try {
             $db = $pdo->connect();
-            //preparo el delete
-            $sql_delete = "DELETE FROM {$t} WHERE id=:id";
-            $stmt = $db->prepare($sql_delete);
-            //ejecuto el delete
-            $stmt->execute([
-                ':id' => $id
-            ]);
-            //informamos en caso de delete exitoso
-            if ($stmt->rowCount() > 0) {
-                echo "se eliminó un conductor de la base de datos";
-            }
-        } catch (PDOException $e) {
-            //en caso de error informamos y matamos el proceso
-            die("Ha sucedido un error en la base de datos: " . $e->getMessage());
-        }
-    }
+            $stmt = $db->prepare("DELETE FROM {$t} WHERE id = :id");
+            $stmt->execute([':id' => $id]);
 
-    // insertar nuevo conductor
-    public function insertarConductor()
-    {
-        $pdo = new Conexion();
-        $t = self::$tabla;
-        try {
-            $db = $pdo->connect();
-            //hacer el insert
-            $sql_insert = "INSERT INTO {$t} (nombre, puntos, ciudad, multas, estado, creado, modificado) VALUES (:nombre, :puntos, :ciudad, :multas, :estado, NOW(), NOW())";
-            $stmt = $db->prepare($sql_insert);
-            $stmt->execute([
-                ':nombre'       => $this->nombre,
-                ':puntos'       => $this->puntos,
-                ':ciudad'       => $this->ciudad,
-                ':multas'       => $this->multas,
-                ':estado'       => $this->estado,
-            ]);
-
-            $this->id = $db->lastInsertId();
             return $stmt->rowCount() > 0;
         } catch (PDOException $e) {
             die("Ha sucedido un error en la base de datos: " . $e->getMessage());
         }
     }
 
-    // actualizar conductor
-    public function actualizarConductor(int $id)
+    // Insertar nuevo conductor
+    public function insertarConductor(): bool
     {
         $pdo = new Conexion();
         $t = self::$tabla;
         try {
             $db = $pdo->connect();
-            //hacer el update
+            $sql_insert = "INSERT INTO {$t} (nombre, puntos, ciudad, multas, estado, creado, modificado)
+                           VALUES (:nombre, :puntos, :ciudad, :multas, :estado, NOW(), NOW())";
+            $stmt = $db->prepare($sql_insert);
+            $stmt->execute([
+                ':nombre' => $this->nombre,
+                ':puntos' => $this->puntos,
+                ':ciudad' => $this->ciudad,
+                ':multas' => $this->multas,
+                ':estado' => $this->estado,
+            ]);
+
+            $this->id = (int)$db->lastInsertId();
+            return $stmt->rowCount() > 0;
+        } catch (PDOException $e) {
+            die("Ha sucedido un error en la base de datos: " . $e->getMessage());
+        }
+    }
+
+    // Actualizar conductor
+    public function actualizarConductor(int $id): bool
+    {
+        $pdo = new Conexion();
+        $t = self::$tabla;
+        try {
+            $db = $pdo->connect();
             $sql_update = "UPDATE {$t} SET nombre = :nombre, puntos = :puntos, ciudad = :ciudad,
-                                            multas = :multas, estado = :estado, modificado = NOW() WHERE id = :id";
+                           multas = :multas, estado = :estado, modificado = NOW() WHERE id = :id";
             $stmt = $db->prepare($sql_update);
             $stmt->execute([
                 ':nombre' => $this->nombre,
