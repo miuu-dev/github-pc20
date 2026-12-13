@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Negación</title>
+</head>
+<body>
+    <script>
+        // Primer ^ (fuera de [...]): Ancla la búsqueda al primer carácter de la cadena.
+        // Segundo ^ (justo después de abrir [): Niega todo lo que haya dentro de los corchetes (a, e, i, o, u). (Si el ^ no es el primer carácter dentro del corchete, como en [a^e], deja de negar y pasa a significar el símbolo ^ literal).
+        let exp = /^[^aeiou]/;
+
+        let ejemplo = "iruna";
+        let ejemplo2 = "Aura";
+        let ejemplo3 = "(hola)";
+
+        console.log(exp.test(ejemplo));  // false (empieza por 'i', vocal minúscula)
+        console.log(exp.test(ejemplo2)); // true  (empieza por 'A' mayúscula, que no está en la lista negada)
+        console.log(exp.test(ejemplo3)); // true  (empieza por '(', no es vocal minúscula)
+    </script>
+</body>
+</html>

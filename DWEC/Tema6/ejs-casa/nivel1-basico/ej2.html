@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palabras prohibidas</title>
+</head>
+<body>
+    <script>
+        // \b (Word boundary / límite de palabra): Es clave aquí. Asegura que la palabra esté aislada (rodeada de espacios, signos de puntuación o inicio/fin de línea) y evita que "terror" dé positivo solo por contener "error".
+        // (error|fallo|alerta): Los paréntesis agrupan las opciones y la barra vertical | actúa como un OR lógico (una u otra).
+        // i (Bandera case-insensitive): Va al final fuera de las barras y hace que dé igual si está escrito en minúsculas, mayúsculas o mezclado (Error, ALERTA, fAlLo).
+        let exp = /\b(error|fallo|alerta)\b/i;
+
+        console.log(exp.test("Ha ocurrido un error")); // true
+        console.log(exp.test("Alerta médica")); // true
+        console.log(exp.test("El sistema falló ayer")); // false, porque lleva tilde y debe ser estrictamente como indicamos en las opciones
+        console.log(exp.test("Es un terror de película")); // false, terror contiene error, pero \b lo filtra
+    </script>
+</body>
+</html>

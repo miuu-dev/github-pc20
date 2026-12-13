@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comienzo y fin de cadena</title>
+</head>
+
+<body>
+    <script>
+        let prueba = "Amoniaco1";
+        let prueba2 = "amoniaco";
+        let prueba3 = "1amoniaco"
+
+        // 1. empieza y termina por /, js lo toma como expresión regular
+        // 2. .* significa que puede haber contenido de por medio
+        // 3. los rangos van entre [] y el $ va al final
+
+        // ^ → Inicio de la cadena.
+        // [aA] → Una "a" minúscula o "A" mayúscula.
+        // .* → Cero o más caracteres de cualquier tipo en el medio(por si la cadena fuera simplemente "A1", también daría true).
+        // [0 - 9] → Un dígito del 0 al 9(también puedes escribir \d, que significa exactamente lo mismo).
+        // $ → Fin de la cadena.
+        let exp = /^[aA].*[0-9]$/;
+
+        console.log(exp.test(prueba));
+        console.log(exp.test(prueba2));
+        console.log(exp.test(prueba3));
+    </script>
+</body>
+
+</html>

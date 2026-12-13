@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comodín punto y escape</title>
+</head>
+<body>
+    <script>
+        // ^ y $: Fijan el inicio y el fin de la cadena para garantizar que el código mida exactamente 5 caracteres y no acepte textos largos que lo contengan dentro (como "Hola Pa3.X adiós"). (Si quieres extraerlos dentro de una frase más larga en lugar de validar el string entero, cambia ^ y $ por \b: /\bP..\.X\b/g).
+        // P: Exige la letra "P" mayúscula literal en la primera posición.
+        // ..: En regex, el punto . sin escapar es un comodín que equivale a cualquier carácter individual (excepto saltos de línea). Poner dos seguidos cubre las posiciones 2 y 3.
+        // \.: La barra invertida \ escapa el significado especial del punto, obligando a que en la cuarta posición haya un punto literal "." y no cualquier carácter.
+        // X: Exige la "X" mayúscula literal en la quinta posición.
+        let exp = /^P..\.X$/;
+
+        console.log(exp.test("Pa3.X"));
+        console.log(exp.test("P9_.X"));
+        console.log(exp.test("Pa3aX"));
+        console.log(exp.test("Pa3.X2"));        
+    </script>
+</body>
+</html>

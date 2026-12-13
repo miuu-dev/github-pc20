@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuantificador exacto</title>
+</head>
+<body>
+    <script>
+        let texto = prompt("Introduce un texto de 4 dígitos: ");
+        
+        // \d{4}: Equivale a [0-9]{4} y exige exactamente 4 repeticiones consecutivas de un dígito.
+        // (?<!\d) y (?!\d): Son aserciones negativas (lookbehind y lookahead) que comprueban que ni justo antes ni justo después haya otro dígito. Si en clase aún no habéis visto lookarounds, la alternativa clásica es /\b\d{4}\b/, que exige que esos 4 dígitos formen una palabra/bloque independiente (aunque daría false si van pegados a letras como "abc1234").
+        // Nota sobre prompt(): Si el usuario pulsa "Cancelar" en el cuadro del navegador, prompt() devuelve null. Cuando JavaScript ejecuta regex.test(null), convierte null al texto "null", que igualmente devolverá false en ambos casos.
+        let exp = /^\d{4}/;
+        let exp2 =/(?<!\d)\d{4}(?!\d)/;
+
+        console.log(exp.test(texto) + ": " + (texto));
+        console.log(exp2.test(texto) + ": " + (texto));
+    </script>
+</body>
+</html>
