@@ -1,0 +1,137 @@
+:root {
+    --fondo: #f6f7f9;
+    --texto: #1d2330;
+    --tarjeta: #fff;
+    --borde: #d5d9e2;
+    --acento: #3b5bdb;
+    --rojo: #c92a2a;
+    --azul: #1971c2;
+    --resalte: #fff3bf;
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5
+}
+
+header,
+main,
+footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem
+}
+
+h1 {
+    margin: .5rem 0 0
+}
+
+code {
+    background: #e9ecf3;
+    padding: .1em .35em;
+    border-radius: 4px
+}
+
+section {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.15rem
+}
+
+/* Clases para practicar con classList */
+.rojo {
+    color: var(--rojo)
+}
+
+.azul {
+    color: var(--azul)
+}
+
+.destacado {
+    background: var(--resalte);
+    font-weight: 600
+}
+
+.oculto {
+    display: none
+}
+
+.borde {
+    outline: 2px dashed var(--acento);
+    outline-offset: 2px
+}
+
+.resaltado {
+    background: var(--acento);
+    color: #fff;
+    padding: .1rem .4rem;
+    border-radius: 4px
+}
+
+#lista {
+    padding-left: 1.25rem
+}
+
+.item {
+    padding: .15rem 0
+}
+
+#caja {
+    border: 1px dashed var(--borde);
+    padding: .75rem;
+    border-radius: 6px
+}
+
+#caja span {
+    display: inline-block;
+    margin: 0 .4rem;
+    padding: .2rem .6rem;
+    border: 1px solid var(--borde);
+    border-radius: 4px
+}
+
+#formulario {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap
+}
+
+input,
+button {
+    font: inherit;
+    padding: .4rem .6rem;
+    border: 1px solid var(--borde);
+    border-radius: 6px
+}
+
+button {
+    background: var(--acento);
+    color: #fff;
+    border-color: var(--acento);
+    cursor: pointer
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--resalte);
+    outline-offset: 1px
+}
+
+#resultado {
+    min-height: 1.5rem;
+    font-style: italic
+}

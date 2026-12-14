@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Práctica del DOM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Comentario HTML: es un nodo #comment -->
+    <header id="cabecera">
+        <h1 id="titulo">Laboratorio del DOM</h1>
+        <p class="intro">Abre la consola (F12) y practica con <code>practica.js</code>.</p>
+    </header>
+
+    <main id="main">
+        <section id="seccion-parrafos">
+            <h2>Párrafos</h2>
+            <p class="rojo">Párrafo 1 (clase rojo)</p>
+            <p class="azul">Párrafo 2 (clase azul)</p>
+            <p class="rojo destacado">Párrafo 3 (rojo y destacado)</p>
+            <p>Párrafo 4 (sin clase)</p>
+        </section>
+
+        <section id="seccion-lista">
+            <h2>Lista</h2>
+            <ul id="lista">
+                <li class="item">Manzana</li>
+                <li class="item">Plátano</li>
+                <li class="item destacado">Cereza</li>
+                <li class="item">Dátil</li>
+                <li class="item">Uva</li>
+            </ul>
+        </section>
+
+        <section id="seccion-nodos">
+            <h2>Árbol de nodos</h2>
+            <div id="caja">
+                Texto suelto
+                <span id="hijo1">Hijo 1</span>
+                <!-- comentario dentro de la caja -->
+                <span id="hijo2">Hijo 2</span>
+            </div>
+        </section>
+
+        <section id="seccion-form">
+            <h2>Formulario</h2>
+            <form id="formulario">
+                <input type="text" name="nombre" id="nombre" placeholder="Tu nombre">
+                <input type="email" name="email" placeholder="Tu email">
+                <button type="button" id="boton">Enviar</button>
+            </form>
+            <p id="resultado">Aquí aparecerán los resultados.</p>
+        </section>
+    </main>
+
+    <footer id="pie">
+        <p>IES Juan Bosco · DAW</p>
+    </footer>
+
+    <script src="practica.js"></script>
+</body>
+
+</html>

@@ -1,18 +1,18 @@
-/* Diseño base proporcionado*/
+/* Diseño base proporcionado */
 :root {
     --fondo: #f8f3e9;
     --tinta: #172238;
     --oscuro: #101b35;
     --oro: #e9a85b;
-    --claro: #fff9ef
+    --claro: #fff9ef;
 }
 
 * {
-    box-sizing: border-box
+    box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth
+    scroll-behavior: smooth;
 }
 
 body {
@@ -20,16 +20,16 @@ body {
     background: var(--fondo);
     color: var(--tinta);
     font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6
+    line-height: 1.6;
 }
 
 a {
-    color: inherit
+    color: inherit;
 }
 
 .contenedor {
     width: min(1100px, 92%);
-    margin: auto
+    margin: auto;
 }
 
 .cabecera {
@@ -40,34 +40,34 @@ a {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    flex-wrap: wrap
+    flex-wrap: wrap;
 }
 
 .marca {
     text-decoration: none;
     font-size: 1.6rem;
     font-weight: 900;
-    letter-spacing: .12em
+    letter-spacing: .12em;
 }
 
 .marca span {
     color: var(--oro);
     font-size: .75rem;
-    margin-left: 8px
+    margin-left: 8px;
 }
 
 .cabecera nav {
     display: flex;
     gap: 22px;
-    flex-wrap: wrap
+    flex-wrap: wrap;
 }
 
 .cabecera nav a {
-    text-decoration: none
+    text-decoration: none;
 }
 
 .cabecera nav a:hover {
-    text-decoration: underline
+    text-decoration: underline;
 }
 
 .hero {
@@ -75,7 +75,7 @@ a {
     grid-template-columns: 1fr 1fr;
     gap: 35px;
     align-items: center;
-    padding: 70px 0
+    padding: 70px 0;
 }
 
 .eyebrow {
@@ -83,19 +83,19 @@ a {
     letter-spacing: .18em;
     font-size: .8rem;
     font-weight: bold;
-    color: #b4762d
+    color: #b4762d;
 }
 
 h1 {
     font-size: clamp(2.2rem, 4.8vw, 4.4rem);
     line-height: 1.08;
-    margin: 12px 0
+    margin: 12px 0;
 }
 
 h2 {
     font-size: 2.3rem;
     line-height: 1.2;
-    margin: 6px 0 18px
+    margin: 6px 0 18px;
 }
 
 .boton {
@@ -107,63 +107,63 @@ h2 {
     border-radius: 4px;
     margin-top: 12px;
     cursor: pointer;
-    border: 0
+    border: 0;
 }
 
 .boton:hover {
-    background: #314b70
+    background: #314b70;
 }
 
 .seccion {
-    padding: 70px 0
+    padding: 70px 0;
 }
 
 .seccion-oscura {
     background: var(--oscuro);
-    color: white
+    color: white;
 }
 
 .seccion-oscura .eyebrow {
-    color: var(--oro)
+    color: var(--oro);
 }
 
 .tarjetas {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
-    margin-top: 30px
+    margin-top: 30px;
 }
 
 .tarjeta {
     background: white;
     border-radius: 9px;
     overflow: hidden;
-    box-shadow: 0 8px 24px #1112
+    box-shadow: 0 8px 24px #1112;
 }
 
 #huecoPortada img {
     width: 100%;
     object-fit: cover;
     border-radius: 6px;
-    box-shadow: 0 8px 24px #1112
+    box-shadow: 0 8px 24px #1112;
 }
 
 .tarjeta figcaption {
     padding: 8px 18px 0;
     font-size: .8rem;
-    color: #786d60
+    color: #786d60;
 }
 
 #listaCreditos ul {
-    padding-left: 20px
+    padding-left: 20px;
 }
 
 #listaCreditos a {
-    color: var(--oro)
+    color: var(--oro);
 }
 
 .tarjeta-cuerpo {
-    padding: 18px
+    padding: 18px;
 }
 
 .tarjeta figure {
@@ -172,12 +172,12 @@ h2 {
 
 .tarjeta figure img {
     width: 100%;
-    aspect-ratio: 16/9;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
 }
 
 .tarjeta h3 {
-    margin: 0
+    margin: 0;
 }
 
 img {
@@ -186,7 +186,6 @@ img {
     height: auto;
 }
 
-
 .panel {
     border: 1px solid #b8a98f55;
     border-radius: 8px;
@@ -194,53 +193,99 @@ img {
     margin-top: 25px;
 }
 
-/* Estilo extra para que el botón destaque sobre el fondo oscuro */
-#btnAnimacion {
+/* Reproductor de audio y transcripción */
+#panelAudio details {
+    margin: 18px 0;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    border: 1px solid #b8a98f44;
+}
+
+#panelAudio summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--oro);
+}
+
+#panelAudio details p {
+    margin: 10px 0 0;
+    font-size: .95rem;
+}
+
+/* Barras de progreso de audio y vídeo */
+.progreso-audio,
+.progreso-video {
+    max-width: 800px;
+    margin: 18px auto 6px;
+    text-align: center;
+}
+
+.progreso-audio input[type="range"],
+.progreso-video input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+    accent-color: var(--oro);
+}
+
+.progreso-audio p,
+.progreso-video p {
+    margin: 6px 0;
+    font-size: .9rem;
+}
+
+/* Botonera y controles multimedia */
+.controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 14px 0 0;
+}
+
+.controles button,
+.controles select {
+    background: var(--oscuro);
+    color: white;
+    border: 1px solid #b8a98f66;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.controles button:hover,
+.controles select:hover {
+    background: #24385c;
+}
+
+/* Ajuste de contraste de botones dentro de la sección oscura (#radio) */
+.seccion-oscura .controles button,
+.seccion-oscura .controles select {
+    background: #1b2c4e;
+    border-color: var(--oro);
+}
+
+.seccion-oscura .controles button:hover,
+.seccion-oscura .controles select:hover {
     background: var(--oro);
     color: var(--oscuro);
-    font-weight: bold;
-    margin-top: 0;
 }
 
-/* La animación solo se ejecuta al tener la clase .activo */
-#btnAnimacion.activo {
-    animation: brillar 1.5s infinite alternate ease-in-out;
+.controles input[type="range"] {
+    accent-color: var(--oro);
+    cursor: pointer;
 }
 
-@keyframes brillar {
-    from {
-        transform: scale(0.98);
-        box-shadow: 0 0 5px var(--oro);
-    }
-
-    to {
-        transform: scale(1.06);
-        box-shadow: 0 0 25px var(--oro);
-    }
-}
-
-.pie {
-    background: #080f20;
-    color: #e9e4dd;
-    padding: 30px 0
-}
-
-.pie p {
-    margin: 7px 0
-}
-
-button,
-input,
-select {
-    font: inherit
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible {
-    outline: 3px solid var(--oro);
-    outline-offset: 3px
+.controles label {
+    font-size: .9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
 }
 
 .video-responsive {
@@ -249,47 +294,101 @@ select:focus-visible {
     max-width: 800px;
     aspect-ratio: 16 / 9;
     margin: 0 auto;
-    /* Centra el vídeo horizontalmente */
     object-fit: contain;
+    background: #000;
+    border-radius: 6px;
 }
 
-.controles {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    max-width: 800px;
+/* Sección de animación */
+#panelAnimacion {
+    text-align: center;
+}
+
+.anim-img {
+    max-width: 520px;
     width: 100%;
-    margin: 0 auto;
-    padding: 14px 18px;
+    margin: 16px auto;
+    border-radius: 8px;
 }
 
-@media(max-width:750px) {
+.anim-mensaje {
+    min-height: 1.6em;
+    font-weight: bold;
+    color: var(--oro);
+}
+
+#btnAnimacion {
+    background: var(--oro);
+    color: var(--oscuro);
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+#btnAnimacion:hover {
+    background: #f2ba77;
+}
+
+#btnAnimacion[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.anim-img.activa,
+.anim-texto.activa {
+    animation: flotar 2.5s ease-in-out 2;
+}
+
+/* Diseño del pie de página */
+.pie {
+    background: #080f20;
+    color: #e9e4dd;
+    padding: 30px 0;
+}
+
+.pie p {
+    margin: 7px 0;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--oro);
+    outline-offset: 3px;
+}
+
+@media (max-width: 750px) {
     .hero {
         grid-template-columns: 1fr;
-        padding: 40px 0
+        padding: 40px 0;
     }
 
     .tarjetas {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
     }
 
     .seccion {
-        padding: 45px 0
+        padding: 45px 0;
     }
 }
 
-/* animación */
-@keyframes brillar {
-    from {
-        opacity: 0.6;
-        transform: scale(0.75);
+/* Animación */
+@keyframes flotar {
+    0% {
+        transform: translateY(0) scale(1) rotate(0deg);
     }
 
-    to {
-        opacity: 1;
-        transform: scale(1);
-        box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+    50% {
+        transform: translateY(-20px) scale(1.1) rotate(4deg);
+    }
+
+    100% {
+        transform: translateY(0) scale(1) rotate(0deg);
     }
 }
