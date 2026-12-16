@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de diagnóstico</title>
+    <link rel="icon" href="../../img/miuuLogo.png">
+    <style>
+        @font-face {
+            font-family: 'CenturyGothic';
+            src: url('../../fonts/CenturyGothic.otf');
+        }
+
+        * {
+            font-family: 'CenturyGothic', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div id="info"></div>
+
+    <script>
+        // seleccionamos el contenedor del dom por su id
+        let contenedor = document.getElementById("info");
+        
+        // creamos el elemento ul que agrupará los datos
+        let lista = document.createElement("ul");
+
+        // definimos los datos que vamos a mostrar usando los objetos navigator y location
+        let propiedades = [
+            {etiqueta: "Navegador (userAgent)", valor: navigator.userAgent},
+            {etiqueta: "Idioma", valor: navigator.language},
+            {etiqueta: "Cookies activadas", valor: navigator.cookieEnabled ? "Sí" : "No"},
+            {etiqueta: "Resolución total de pantalla", valor: `${screen.width} x ${screen.height} px`},
+            {etiqueta: "URL actual", valor: location.href}
+        ];
+
+        // recorremos el array para crear un <li> por cada propiedad y añadirlo a la lista
+            propiedades.forEach(dato => {
+                let item = document.createElement("li");
+                item.innerHTML = `<strong>${dato.etiqueta}:</strong> ${dato.valor}`;
+                lista.append(item);
+            });
+
+            // insertamos la lista completa dentro de #info
+            contenedor.append(lista)
+    </script>
+</body>
+</html>
