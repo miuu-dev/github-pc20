@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Documento</title>
+    <link rel="icon" href="../../img/miuuLogo.png">
+    <style>
+        @font-face {
+            font-family: 'CenturyGothic';
+            src: url('../../fonts/CenturyGothic.otf');
+        }
+
+        * {
+            font-family: 'CenturyGothic', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="insertar()">Añadir clase</button>
+    <button onclick="eliminar()">Eliminar clase</button>
+
+    <p id="p1" class="tomelloso alcazar criptana herencia"></p>
+
+    <script>
+        let parrafo = document.getElementById("p1");
+
+        function mostrarClases() {
+            parrafo.innerHTML = "";
+
+            for (let c of parrafo.classList) {
+                parrafo.innerHTML += c + "<br>";
+            }
+        }
+
+        function insertar() {
+            let texto = prompt("Escribe la nueva clase: ");
+            
+            // verificamos que no sea null ni una cadena vacía
+            if (texto && texto.trim() !== "") {
+                parrafo.classList.add(texto.trim());
+                mostrarClases();
+            }
+        }
+
+        // sirve para borrar, y si no existe, lo añade
+        function eliminar() {
+            let texto = prompt("Escribe la clase a borrar: ");
+            
+            if (texto && texto.trim() !== "") {
+                parrafo.classList.toggle(texto.trim());
+                mostrarClases();
+            }
+        }
+
+        // muestra las clases iniciales al cargar la página
+        mostrarClases();
+    </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumen 2027 · Cine bajo las estrellas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/multimedia.js" defer></script>
+</head>
+
+<body>
+  <header class="cabecera">
+    <a class="marca" href="#inicio">LUMEN<span>2027</span></a>
+    <nav aria-label="Navegación principal">
+      <a href="#cartelera">Cartelera</a>
+      <a href="#radio">Sintonía</a>
+      <a href="#trailer">Tráiler</a>
+      <a href="#creditos">Créditos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero contenedor">
+      <div class="hero-texto">
+        <p class="eyebrow">Festival de cine al aire libre</p>
+        <h1 id="tituloHero">La noche se convierte en pantalla</h1>
+        <p>Tres películas, una plaza y muchas historias. 18–20 de junio · Entrada libre.</p>
+        <a class="boton" href="#cartelera">Descubrir la cartelera</a>
+      </div>
+
+      <div class="hueco-media" id="huecoPortada">
+        <figure>
+          <img src="imgs/festival.jpg" alt="Festival">
+        </figure>
+      </div>
+    </section>
+
+    <section id="cartelera" class="seccion contenedor">
+      <p class="eyebrow">Selección oficial</p>
+      <h2>Cartelera</h2>
+      <p>Una historia diferente cada noche.</p>
+      <div class="tarjetas">
+
+        <article class="tarjeta">
+          <figure>
+            <img src="imgs/your-name.jpg" alt="Cielo nocturno con un cometa atravesando las estrellas">
+            <figcaption>Proyección inaugural · Viernes 18 de junio</figcaption>
+          </figure>
+          <div class="tarjeta-cuerpo">
+            <h3>Your Name</h3>
+            <p>Romance · Fantasía · Viernes</p>
+            <p>Taki y Mitsuha descubren un día que durante el sueño sus cuerpos se intercambian, y comienzan a
+              comunicarse por medio de notas. A medida que consiguen superar torpemente un reto tras otro, se va creando
+              entre los dos un vínculo que poco a poco se convierte en algo más romántico.</p>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <figure>
+            <img src="imgs/asilentvoice.jpg" alt="Plaza de noche con una pantalla de cine y público sentado">
+            <figcaption>Sesión especial · Sábado 19 de junio</figcaption>
+          </figure>
+          <div class="tarjeta-cuerpo">
+            <h3>Una voz silenciosa</h3>
+            <p>Drama · Sábado</p>
+            <p>Shoya, un joven aislado y arrepentido, intenta reencontrarse con Shoko, la compañera sorda a la que acosó
+              en la infancia, para pedirle perdón y reconstruir su propia vida.</p>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <figure>
+            <img src="imgs/youre-next.jpg" alt="Poster de You're Next">
+            <figcaption>Clausura del festival · Domingo 20 de junio</figcaption>
+          </figure>
+          <div class="tarjeta-cuerpo">
+            <h3>My hero academia: You're Next</h3>
+            <p>Acción · Superhéroes · Domingo</p>
+            <p>Una misteriosa figura llamada Dark Might siembra el caos en la sociedad de los héroes, y Deku y sus
+              compañeros de la UA deben plantarle cara para proteger al mundo.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="radio" class="seccion seccion-oscura">
+      <div class="contenedor">
+        <p class="eyebrow">Escucha el festival</p>
+        <h2>La sintonía de Lumen</h2>
+        <p>Una melodía original que acompaña nuestras noches de cine.</p>
+        <div class="panel" id="panelAudio">
+          <iframe data-testid="embed-iframe" style="border-radius:12px"
+            src="https://open.spotify.com/embed/track/0j9jvg13SObHIRd6qTOV2G?utm_source=generator&si=9390dcf195af4780"
+            width="100%" height="352" frameBorder="0" allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+          <audio id="miAudio" preload="metadata">
+            <source src="audio/muse.mp3" type="audio/mpeg">
+            <source src="audio/muse.ogg" type="audio/ogg">
+            Tu navegador no soporta la etiqueta de audio HTML5.
+          </audio>
+
+          <details>
+            <summary>Descripción y transcripción del audio</summary>
+            <p>Melodía instrumental ambiental utilizada como sintonía oficial del festival de cine al aire libre Lumen
+              2027.</p>
+          </details>
+
+          <div class="progreso-audio">
+            <input id="progresoAudio" type="range" min="0" max="100" step="0.1" value="0">
+            <p>Tiempo: <span id="tiempoAudio">0</span> / <span id="duracionAudio">0</span> segundos</p>
+            <p>Estado: <span id="estadoAudio">Pausado</span></p>
+          </div>
+
+          <div class="controles">
+            <button type="button" id="btnPlayAudio">Reproducir</button>
+            <button type="button" id="btnPauseAudio">Pausar</button>
+            <button type="button" id="btnResetAudio">Reiniciar</button>
+            <button type="button" id="btnReloadAudio">Recargar</button>
+            <button type="button" id="btnDownloadAudio">Descargar</button>
+            <button type="button" id="btnMuteAudio">Silenciar</button>
+
+            <label for="volumenAudio">Volumen</label>
+            <input id="volumenAudio" type="range" min="0" max="1" step="0.1" value="1">
+
+            <label for="velocidadAudio">Velocidad</label>
+            <select id="velocidadAudio">
+              <option value="0.75">0,75×</option>
+              <option value="1" selected>Normal</option>
+              <option value="1.5">1,5×</option>
+              <option value="2">2×</option>
+            </select>
+
+            <label for="loopAudio">
+              <input id="loopAudio" type="checkbox"> Repetición
+            </label>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="trailer" class="seccion contenedor">
+      <p class="eyebrow">En pantalla</p>
+      <h2>Tráiler del festival</h2>
+      <p>Una breve presentación audiovisual de Lumen.</p>
+
+      <div class="panel" id="panelVideo">
+        <video id="miVideo" class="video-responsive" poster="imgs/festival.jpg" preload="metadata" controls>
+          <source src="videos/trailer.mp4" type="video/mp4">
+          <track src="subtitulos/trailer.vtt" kind="subtitles" srclang="es" label="Español" default>
+          Tu navegador no admite vídeo HTML5.
+        </video>
+
+        <div class="progreso-video">
+          <input id="progresoVideo" type="range" min="0" max="100" step="0.1" value="0">
+          <p>Tiempo: <span id="tiempoVideo">0</span> / <span id="duracionVideo">0</span> segundos</p>
+          <p>Estado: <span id="estadoVideo">Pausado</span></p>
+        </div>
+
+        <div class="controles">
+          <button id="btnPlayVideo">Reproducir</button>
+          <button id="btnPauseVideo">Pausar</button>
+          <button id="btnResetVideo">Reiniciar</button>
+          <button id="btnLoopVideo">Repetición: Desactivado</button>
+
+          <label for="volumenVideo">Volumen</label>
+          <input id="volumenVideo" type="range" min="0" max="1" step="0.1" value="1">
+
+          <label for="velocidadVideo">Velocidad</label>
+          <select id="velocidadVideo">
+            <option value="0.75">0,75×</option>
+            <option value="1" selected>Normal</option>
+            <option value="1.5">1,5×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia" class="seccion seccion-oscura">
+      <div class="contenedor">
+        <p class="eyebrow">Una experiencia diferente</p>
+        <h2>Enciende la noche</h2>
+        <div class="panel" id="panelAnimacion">
+          <h3 id="textoAnimacion" class="anim-texto">Lumen 2027</h3>
+          <img id="imgAnimacion" class="anim-img" src="imgs/festival.jpg" alt="Portada del festival">
+          <p id="mensajeAnimacion" class="anim-mensaje"></p>
+          <button type="button" id="btnAnimacion" class="boton">ANIMACIÓN</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="creditos" class="pie">
+    <div class="contenedor">
+      <p><strong>LUMEN 2027</strong></p>
+      <div id="listaCreditos">
+        <h3>Procedencia de las imágenes</h3>
+        <ul>
+          <li><strong>Portada:</strong> "Zinemaldia in Kursaal", de Joxemai.
+            <a href="https://commons.wikimedia.org/wiki/File:62_zinemaldia_kursaal.JPG">Fuente original</a>.
+            Licencia: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC-BY-SA-4.0</a>. Modificaciones:
+            Adaptada al formato de tarjeta.
+          </li>
+          <li><strong>Your Name:</strong> "Your Name logo.png", de ™ Makoto Shinkai / CoMix Wave Films Inc. / KADOKAWA.
+            <a href="https://commons.wikimedia.org/wiki/File:Your_name_movie_logo.svg">Fuente original</a>.
+            Licencia: <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.
+            Modificaciones:
+            Adaptada al formato de tarjeta.
+          </li>
+          <li><strong>Una voz silenciosa:</strong> "Koe no katachi logo.png", de Yoshitoki Ōima / Kodansha.
+            <a href="https://commons.wikimedia.org/wiki/File:Koe_no_katachi_logo.png">Fuente original</a>.
+            Licencia: <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.
+            Modificaciones:
+            Adaptada al formato de tarjeta.
+          </li>
+          <li><strong>My Hero Academia: You're Next:</strong> "My Hero Academia logo in Japan 20150106.png", de Kōhei
+            Horikoshi, Shueisha.
+            <a href="https://commons.wikimedia.org/wiki/File:My_Hero_Academia_logo_in_Japan_20150106.png">Fuente
+              original</a>.
+            Licencia: <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.
+            Modificaciones:
+            Adaptada al formato de tarjeta.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
