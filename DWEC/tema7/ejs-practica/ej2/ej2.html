@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modificar párrafo</title>
+    <link rel="icon" href="../../img/miuuLogo.png">
+    <style>
+        @font-face {
+            font-family: 'CenturyGothic';
+            src: url('../../fonts/CenturyGothic.otf');
+        }
+
+        * {
+            font-family: 'CenturyGothic', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="modificar()">Modificar párrafo</button>
+    <button onclick="numerar()">Numerar párrafos</button>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    
+    <script>
+        let parrafos = document.querySelectorAll("p")
+
+        function modificar() {
+            let num = parseInt(prompt("Qué párrafo quieres modificar? "));
+            let texto = prompt("Nuevo texto para ese párrafo: ");
+
+            // parrafos[num-1].textContent = texto;
+            parrafos[num-1].innerHTML = texto
+        }
+
+        function numerar() {
+            for (let i = 0; i < parrafos.length ; i++) {
+                parrafos[i].textContent = (i+1) + ". "
+            }
+        }
+    </script>
+</body>
+</html>
