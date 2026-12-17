@@ -1,0 +1,103 @@
+/* ============================================================
+   ESTILOS · Práctica multimedia
+   Escribe tu CSS en los huecos marcados con TODO.
+   ============================================================ */
+
+/* --- Base (ya hecho) --- */
+body {
+  font-family: Arial, sans-serif;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+  line-height: 1.5;
+}
+section { margin-bottom: 2.5rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc; }
+.controles { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0.8rem 0; }
+button { padding: 0.4rem 0.9rem; cursor: pointer; }
+
+
+/* --- 1. IMÁGENES --- */
+/* TODO C1: que la imagen no desborde su contenedor y mantenga proporciones
+   (max-width: 100% y height: auto) */
+img {
+   max-width: 100%;
+   height: auto;
+}
+
+
+/* --- 3. VÍDEO --- */
+/* TODO C2: clase .video-responsive: width 100%, max-width 800px,
+   aspect-ratio 16 / 9 y object-fit: contain */
+.video-responsive {
+   width: 100%;
+   max-width: 800px;
+   aspect-ratio: 16/9;
+   object-fit: contain;
+}
+
+
+/* --- 4. IFRAME --- */
+/* TODO C3: clase .video-externo: width 100%, max-width 560px, aspect-ratio 16 / 9 */
+.video-externo {
+   width: 100%;
+   max-width: 560px;
+   aspect-ratio: 16/9;
+}
+
+
+/* --- 5. ANIMACIONES --- */
+.zona-pelota { height: 140px; padding-top: 70px; }
+
+/* TODO C4: .pelota -> 60x60px, fondo royalblue, border-radius 50%,
+   y animación "rebote" de 1s infinita */
+.pelota {
+   width: 60px;
+   height: 60px;
+   background-color: royalblue;
+   border-radius: 50%;
+   animation: rebote 1s infinite;
+}
+
+/* TODO C5: @keyframes rebote con porcentajes:
+   0% translateY(0), 50% translateY(-80px), 100% translateY(0) */
+@keyframes rebote {
+   0% {
+      transform: translateY(0);
+   }
+   50% {
+      transform: translateY(-80px); 
+   }
+   100% {
+      transform: translateY(0);
+   }
+}
+
+
+/* TODO C6: .mensaje -> animación "aparecer" de 2s, ease-in-out, infinita, alternate */
+.mensaje {
+   animation: aparecer 2s ease-in-out infinite alternate;
+}
+
+/* TODO C7: @keyframes aparecer con from { opacity: 0 } y to { opacity: 1 } */
+@keyframes aparecer {
+   from {
+      opacity: 0;
+   } to {
+      opacity: 1;
+   }
+}
+
+
+/* TODO C8: clase .animar -> animation "desplazar" de 3s (una sola vez) */
+.animar {
+   animation: desplazar 3s;
+}
+
+/* TODO C9: @keyframes desplazar con from translateX(0) y to translateX(200px) */
+@keyframes desplazar {
+   from {
+      transform: translateX(0);
+   } to {
+      transform: translateX(200px);
+   }
+}

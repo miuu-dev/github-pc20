@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica · Componentes multimedia</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Práctica: Componentes multimedia</h1>
+    <p>Nombre: Miruna Georgiana Matei</p>
+  </header>
+
+  <main>
+
+    <!-- ===================== 1. IMAGEN ===================== -->
+    <section id="imagen">
+      <h2>1. Imágenes</h2>
+
+      <figure>
+        <!-- TODO 1.1: figure con <picture> (webp primero, jpg de respaldo),
+           atributos alt, width, height y loading="lazy".
+           Imagen: imagenes/paisaje.webp / imagenes/paisaje.jpg -->
+        <picture>
+          <source srcset="imgs/paisaje.webp" type="image/webp">
+          <source srcset="imgs/paisaje.jpg" type="image/jpeg">
+          <img src="imgs/paisaje.jpg" width="600" height="400" alt="Paisaje de montaña" loading="lazy">
+        </picture>
+
+
+        <!-- TODO 1.2: figcaption con la atribución completa:
+           título, autor, fuente (enlace), licencia (enlace) y modificaciones.
+           Datos: «Paisaje de montaña», de Ana Simón.
+           Fuente: https://ejemplo.org/foto
+           Licencia: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+           Modificación: imagen recortada -->
+        <figcaption>
+          <a href="https://ejemplo.org/foto" target="_blank" rel="noopener noreferrer">«Paisaje de montaña»</a>,
+          de Ana Simón — Fuente: <a href="https://ejemplo.org/foto" target="_blank"
+            rel="noopener noreferrer">ejemplo.org/foto</a>.
+          Licencia: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"
+            rel="license noopener noreferrer">CC BY 4.0</a>.
+          Modificación: imagen recortada.
+        </figcaption>
+      </figure>
+
+    </section>
+
+    <!-- ===================== 2. AUDIO ===================== -->
+    <section id="audio">
+      <h2>2. Audio</h2>
+
+      <!-- TODO 2.1: etiqueta <audio id="reproductor"> con preload="metadata",
+           dos <source> (ogg primero, mp3 después) con su type, y texto alternativo.
+           Archivos: audio/podcast.ogg / audio/podcast.mp3
+           (SIN el atributo controls: los controles son los de abajo) -->
+      <audio preload="metadata" id="reproductor">
+        <source src="audio/podcast.ogg" type="audio/ogg">
+        <source src="audio/podcast.mp3" type="audio/mp3">
+        Tu navegador no admite audios HTML5
+      </audio>
+
+
+      <div class="controles">
+        <button id="btnReproducir">Reproducir</button>
+        <button id="btnPausar">Pausar</button>
+
+        <label for="volumenAudio">Volumen:</label>
+        <input type="range" id="volumenAudio" min="0" max="1" step="0.1" value="1">
+      </div>
+      <p>Tiempo: <span id="tiempoAudio">0</span> segundos</p>
+
+      <!-- TODO 2.2: transcripción con <details><summary>Leer transcripción</summary> ... </details> -->
+      <details>
+        <summary>Leer transcripción</summary>
+        <p>
+          <strong>Presentadora:</strong> ¡Bienvenidos a un nuevo episodio del podcast! Hoy vamos a repasar cómo integrar
+          audio, vídeo y subtítulos en HTML5 de forma accesible.
+        </p>
+        <p>
+          <strong>Presentadora:</strong> Recuerda incluir siempre una transcripción para que cualquier persona pueda
+          acceder al contenido aunque no pueda escuchar el audio.
+        </p>
+      </details>
+    </section>
+
+    <!-- ===================== 3. VÍDEO ===================== -->
+    <section id="video">
+      <h2>3. Vídeo</h2>
+
+      <!-- TODO 3.1: etiqueta <video id="miVideo" class="video-responsive"> con
+           poster="imagenes/portada.webp", preload="metadata",
+           dos <source> (webm primero, mp4 después) con type,
+           una <track> de subtítulos (subtitulos/es.vtt, kind, srclang, label, default)
+           y mensaje alternativo.
+           Archivos: videos/presentacion.webm / videos/presentacion.mp4 -->
+      <video id="miVideo" class="video-responsive" poster="imgs/portada.webp" preload="metadata">
+        <source src="videos/presentacion.webm" type="video/webm">
+        <source src="videos/presentacion.mp4" type="video/mp4">
+        <track src="subtitulos/es.vtt" kind="subtitles" srclang="es" label="Español" default>
+        Tu navegador no soporta videos HTML5
+      </video>
+
+
+      <div class="controles">
+        <button id="btnPlayPause">Reproducir</button>
+        <button id="btnReset">Reiniciar</button>
+        <button id="btnMute">Silenciar</button>
+
+        <label for="volumenVideo">Volumen</label>
+        <input id="volumenVideo" type="range" min="0" max="1" step="0.1" value="1">
+
+        <label for="velocidad">Velocidad</label>
+        <select id="velocidad">
+          <option value="0.75">0,75×</option>
+          <option value="1" selected>Normal</option>
+          <option value="1.5">1,5×</option>
+          <option value="2">2×</option>
+        </select>
+      </div>
+
+      <p>Tiempo: <span id="tiempoVideo">0</span> s de <span id="duracionVideo">0</span> s</p>
+      <p id="mensajeFin"></p>
+
+    </section>
+
+    <!-- ===================== 4. IFRAME ===================== -->
+    <section id="externo">
+      <h2>4. Vídeo incrustado (YouTube)</h2>
+
+      <!-- TODO 4.1: <iframe class="video-externo"> con src de tipo embed
+           (https://www.youtube.com/embed/ID_DEL_VIDEO) empezando en el segundo 30
+           y terminando en el 60 (recuerda &amp;), title, loading="lazy" y allowfullscreen.
+           Usa ID_DEL_VIDEO tal cual: es un ejercicio. -->
+      <iframe class="video-externo" src="https://www.youtube.com/embed/3iS58QVUR7c?si=CE_LP5ryF9l4jVdm&amp;start=30&amp;end=60" title="MiguelilloRL" loading="lazy" width="600" height="400"></iframe>
+
+    </section>
+
+    <!-- ===================== 5. ANIMACIONES ===================== -->
+    <section id="animacion">
+      <h2>5. Animaciones</h2>
+
+      <h3>5.1 Animaciones solo con CSS</h3>
+      <div class="zona-pelota">
+        <div class="pelota"></div>
+      </div>
+      <p class="mensaje">Este mensaje aparece y desaparece</p>
+
+      <h3>5.2 Animación + audio con JavaScript</h3>
+      <h4 id="texto">¡Bienvenidos a nuestra web!</h4>
+      <button id="iniciar">Iniciar animación</button>
+
+      <!-- TODO 5.3: etiqueta <audio id="sonido"> con src="audio/efecto.mp3" (sin controls) -->
+      <audio id="sonido" src="audio/efecto.mp3">
+        <source src="audio/efecto.mp3" type="audio/mp3">
+        Tu navegador no admite audios HTML5
+      </audio>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Práctica de componentes multimedia · DAW</p>
+  </footer>
+
+  <script src="js/multimedia.js"></script>
+</body>
+
+</html>
